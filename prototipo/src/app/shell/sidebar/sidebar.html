@@ -1,0 +1,60 @@
+<nav
+  class="flex h-full flex-col bg-white px-3.5 pt-5 pb-4"
+  aria-label="Menu principal"
+  data-testid="sidebar"
+>
+  <ul class="flex flex-col gap-0.5" data-testid="sidebar-list">
+    @for (item of items(); track item.id) {
+      <li>
+        @if (item.active) {
+          <a
+            class="nav-item"
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+            ariaCurrentWhenActive="page"
+            [attr.data-testid]="'sidebar-item-' + item.id"
+          >
+            <lucide-icon
+              class="nav-icon"
+              [img]="item.icon"
+              [size]="18"
+              [strokeWidth]="1.75"
+              aria-hidden="true"
+            />
+            <span>{{ item.label }}</span>
+          </a>
+        } @else {
+          <span class="syn-tip-host w-full">
+            <a
+              class="nav-item is-disabled"
+              role="link"
+              tabindex="0"
+              aria-disabled="true"
+              [attr.aria-describedby]="'tip-nav-' + item.id"
+              [attr.data-testid]="'sidebar-item-' + item.id"
+            >
+              <lucide-icon
+                class="nav-icon"
+                [img]="item.icon"
+                [size]="18"
+                [strokeWidth]="1.75"
+                aria-hidden="true"
+              />
+              <span>{{ item.label }}</span>
+            </a>
+            <span role="tooltip" class="syn-tip syn-tip-right" [id]="'tip-nav-' + item.id"
+              >Em breve</span
+            >
+          </span>
+        }
+      </li>
+    }
+  </ul>
+
+  <div class="mt-auto border-t border-line px-3 pt-3.5" data-testid="sidebar-workspace">
+    <p class="text-[14px] leading-5 font-semibold text-navy-900">{{ workspaceName() }}</p>
+    <!-- O plano vem da assinatura (C3, getSubscription) quando a U3 chegar. -->
+    <p class="text-small text-muted">Plano Business</p>
+  </div>
+</nav>

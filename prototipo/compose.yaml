@@ -1,0 +1,12 @@
+# Demonstração do protótipo: `docker compose up` e abra http://localhost:8080.
+# Variáveis (nenhuma é segredo):
+#   SYNTHESIS_PORT     porta do computador (padrão 8080)
+#   SYNTHESIS_TAG      etiqueta da imagem (padrão latest; candidato para um bloco em teste)
+#   SYNTHESIS_RESTART  política de reinício (padrão unless-stopped)
+services:
+  web:
+    build: .
+    image: synthesis-prototipo:${SYNTHESIS_TAG:-latest}
+    ports:
+      - '${SYNTHESIS_PORT:-8080}:80'
+    restart: ${SYNTHESIS_RESTART:-unless-stopped}

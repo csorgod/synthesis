@@ -1,0 +1,116 @@
+<header class="flex h-16 items-center border-b border-line bg-white" data-testid="topbar">
+  <a
+    routerLink="/"
+    class="flex h-full w-[248px] shrink-0 items-center gap-2.5 px-[22px]"
+    aria-label="Synthesis, ir para o Início"
+    data-testid="topbar-logo"
+  >
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="10" fill="#6056FF" />
+      <path
+        d="M20.6 10.6c-1.1-1.5-2.8-2.3-4.8-2.3-2.8 0-4.9 1.6-4.9 3.8 0 2.4 2.2 3.2 5.1 3.8 3 .6 5.2 1.5 5.2 4.1 0 2.3-2.2 4-5.2 4-2.2 0-4.1-.9-5.2-2.6"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="font-display text-[18px] leading-6 font-semibold text-navy-900">Synthesis</span>
+  </a>
+
+  <div class="flex min-w-0 flex-1 items-center gap-2 pr-6 pl-2">
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="flex h-10 items-center gap-2.5 rounded-control border border-line bg-white py-1.5 pr-3 pl-1.5 font-semibold text-muted"
+        aria-disabled="true"
+        aria-describedby="tip-client-switcher"
+        data-testid="topbar-client-switcher"
+      >
+        <span
+          class="grid size-[26px] place-items-center rounded-lg bg-soft text-subtle"
+          aria-hidden="true"
+        >
+          <lucide-icon [img]="icons.client" [size]="15" [strokeWidth]="1.75" />
+        </span>
+        Escolher cliente
+        <lucide-icon [img]="icons.chevron" [size]="16" [strokeWidth]="2" aria-hidden="true" />
+      </button>
+      <span role="tooltip" id="tip-client-switcher" class="syn-tip">Em breve</span>
+    </span>
+
+    <span class="flex-1"></span>
+
+    <syn-credit-balance />
+
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="syn-btn syn-btn-secondary syn-btn-sm"
+        aria-disabled="true"
+        aria-describedby="tip-upgrade"
+        data-testid="topbar-upgrade"
+      >
+        <lucide-icon [img]="icons.upgrade" [size]="14" [strokeWidth]="2" aria-hidden="true" />
+        Fazer upgrade
+      </button>
+      <span role="tooltip" id="tip-upgrade" class="syn-tip">Em breve</span>
+    </span>
+
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="syn-btn syn-btn-primary syn-btn-sm"
+        aria-disabled="true"
+        aria-describedby="tip-buy-credits"
+        data-testid="topbar-buy-credits"
+      >
+        <lucide-icon [img]="icons.buy" [size]="14" [strokeWidth]="2.25" aria-hidden="true" />
+        Comprar créditos
+      </button>
+      <span role="tooltip" id="tip-buy-credits" class="syn-tip">Em breve</span>
+    </span>
+
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="syn-icon-btn"
+        aria-disabled="true"
+        aria-label="Estudos em andamento: 0"
+        aria-describedby="tip-study-tray"
+        data-testid="topbar-study-tray"
+      >
+        <lucide-icon [img]="icons.tray" [size]="18" [strokeWidth]="1.75" aria-hidden="true" />
+        <span
+          class="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-pill bg-soft px-[5px] text-[11px] leading-[18px] font-semibold text-muted"
+          aria-hidden="true"
+          data-testid="topbar-study-tray-count"
+          >0</span
+        >
+      </button>
+      <span role="tooltip" id="tip-study-tray" class="syn-tip">Em breve</span>
+    </span>
+
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="syn-icon-btn"
+        aria-disabled="true"
+        aria-label="Abrir conversa"
+        aria-describedby="tip-conversation"
+        data-testid="topbar-conversation"
+      >
+        <lucide-icon
+          [img]="icons.conversation"
+          [size]="18"
+          [strokeWidth]="1.75"
+          aria-hidden="true"
+        />
+      </button>
+      <span role="tooltip" id="tip-conversation" class="syn-tip">Em breve</span>
+    </span>
+
+    <syn-user-menu (restoreRequested)="restoreRequested.emit($event)" />
+  </div>
+</header>

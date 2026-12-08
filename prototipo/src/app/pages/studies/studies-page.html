@@ -1,0 +1,36 @@
+<section
+  class="mx-auto w-full max-w-content pt-8"
+  animate.enter="syn-route-enter"
+  data-testid="studies-page"
+>
+  <header class="mb-7 flex items-end justify-between gap-6">
+    <h1 class="text-h1" data-testid="studies-title">Estudos</h1>
+    <span class="syn-tip-host">
+      <button
+        type="button"
+        class="syn-btn syn-btn-primary"
+        aria-disabled="true"
+        aria-describedby="tip-new-study"
+        data-testid="studies-new"
+      >
+        <lucide-icon [img]="icons.add" [size]="16" [strokeWidth]="2.25" aria-hidden="true" />
+        Novo estudo
+      </button>
+      <span role="tooltip" id="tip-new-study" class="syn-tip">Em breve</span>
+    </span>
+  </header>
+
+  <div
+    class="syn-card flex flex-col items-center px-6 py-16 text-center"
+    data-testid="studies-empty"
+  >
+    <span
+      class="grid size-16 place-items-center rounded-full bg-indigo-50 text-indigo-500"
+      aria-hidden="true"
+    >
+      <lucide-icon [img]="icons.empty" [size]="28" [strokeWidth]="1.75" />
+    </span>
+    <h2 class="mt-5 text-h2">Nenhum estudo ainda</h2>
+    <p class="mt-1.5 text-muted">Os estudos que você criar aparecem aqui.</p>
+  </div>
+</section>

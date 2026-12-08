@@ -1,0 +1,17 @@
+<section
+  class="mx-auto flex w-full max-w-content flex-col items-center pt-24 text-center"
+  animate.enter="syn-route-enter"
+  data-testid="not-found-page"
+>
+  <span
+    class="grid size-16 place-items-center rounded-full bg-indigo-50 text-indigo-500"
+    aria-hidden="true"
+  >
+    <lucide-icon [img]="icon" [size]="28" [strokeWidth]="1.75" />
+  </span>
+  <h1 class="mt-6 text-h1" data-testid="not-found-title">Página não encontrada</h1>
+  <p class="mt-2 text-muted">O endereço que você abriu não existe.</p>
+  <a routerLink="/" class="syn-btn syn-btn-primary mt-7" data-testid="not-found-home"
+    >Voltar ao Início</a
+  >
+</section>

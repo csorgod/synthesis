@@ -1,0 +1,7 @@
+import { S3Client } from '@aws-sdk/client-s3';
+const AWS = require('aws-sdk');
+https://meu-bucket.s3.amazonaws.com/arquivo.js
+https://storage.googleapis.com/arquivo.js
+https://exemplo.azure.com/arquivo.js
+https://exemplo.blob.core.windows.net/arquivo.js
+https://exemplo.firebaseio.com/dados.json

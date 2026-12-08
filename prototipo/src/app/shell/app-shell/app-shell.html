@@ -1,0 +1,42 @@
+<a
+  href="#conteudo"
+  class="sr-only z-[70] rounded-pill bg-navy-900 px-4 py-2 text-[14px] font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+  data-testid="shell-skip-link"
+  >Pular para o conteúdo</a
+>
+
+<div class="grid min-h-screen grid-cols-[248px_minmax(0,1fr)] grid-rows-[64px_1fr] bg-canvas">
+  <syn-topbar class="sticky top-0 z-30 col-span-2" (restoreRequested)="openRestore($event)" />
+
+  <syn-sidebar
+    class="sticky top-16 h-[calc(100vh-64px)] border-r border-line"
+    [workspaceName]="workspaceName()"
+  />
+
+  <main
+    id="conteudo"
+    tabindex="-1"
+    class="min-w-0 px-8 pb-12 outline-none"
+    data-testid="shell-content"
+  >
+    @if (isMemoryMode()) {
+      <div
+        class="mx-auto mt-6 flex w-full max-w-content items-center gap-3 rounded-card border border-line bg-white px-4 py-3 text-small text-ink"
+        role="status"
+        data-testid="shell-memory-notice"
+      >
+        <span class="size-2 shrink-0 rounded-full bg-warning-500" aria-hidden="true"></span>
+        Este navegador não está guardando seus dados. O que você fizer some ao recarregar.
+      </div>
+    }
+
+    <syn-storage-alert (restoreRequested)="openRestore($event)" />
+
+    @for (key of outletKeys(); track key) {
+      <router-outlet />
+    }
+  </main>
+</div>
+
+<syn-restore-dialog [open]="restoreOpen()" (closed)="closeRestore()" (restored)="reloadRoute()" />
+<syn-toast />

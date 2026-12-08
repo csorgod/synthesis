@@ -1,0 +1,110 @@
+@if (loader.isLoading()) {
+  <div
+    class="flex h-10 items-center gap-2 rounded-pill border border-line bg-white py-1.5 pr-4 pl-1.5"
+    role="status"
+    aria-busy="true"
+    data-testid="credit-balance"
+    data-state="loading"
+  >
+    <span class="syn-skeleton size-7 rounded-full" aria-hidden="true"></span>
+    <span class="syn-skeleton h-3 w-24" aria-hidden="true"></span>
+    <span class="sr-only">Carregando saldo</span>
+  </div>
+} @else if (view(); as balance) {
+  <button
+    type="button"
+    class="syn-fade-in flex h-10 items-center gap-2 rounded-pill border border-line bg-white py-1.5 pr-3.5 pl-1.5 font-semibold text-navy-900 transition-shadow duration-150 hover:shadow-raised"
+    data-testid="credit-balance-button"
+    data-state="ready"
+    aria-haspopup="dialog"
+    aria-controls="credit-balance-detail"
+    [attr.aria-expanded]="detailOpen()"
+    [attr.aria-label]="'Saldo: ' + balance.total + ' créditos. Ver detalhes'"
+    (click)="toggleDetail()"
+  >
+    <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="14" fill="none" stroke="#EFEEFF" stroke-width="5" />
+      <circle
+        cx="18"
+        cy="18"
+        r="14"
+        fill="none"
+        stroke="#6056FF"
+        stroke-width="5"
+        stroke-linecap="round"
+        transform="rotate(-90 18 18)"
+        [attr.stroke-dasharray]="balance.ringDash"
+      />
+    </svg>
+    <span class="tabular-nums" data-testid="credit-balance-total"
+      >{{ balance.total }} <span class="text-small font-medium text-muted">créditos</span></span
+    >
+  </button>
+  @if (detailOpen()) {
+    <div
+      id="credit-balance-detail"
+      class="absolute top-[calc(100%+8px)] right-0 z-40 w-[280px] rounded-card border border-line bg-white p-5 shadow-raised"
+      role="dialog"
+      aria-label="Detalhe do saldo"
+      animate.enter="syn-menu-enter"
+      data-testid="credit-balance-detail"
+    >
+      <p class="text-small font-semibold text-muted">Saldo de créditos</p>
+      <p class="mt-1 font-display text-h2 text-navy-900 tabular-nums">
+        {{ balance.total }}
+        <span class="font-sans text-small font-medium text-muted">créditos</span>
+      </p>
+      <ul class="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-small">
+        <li
+          class="flex items-center gap-2 text-ink tabular-nums"
+          data-testid="credit-balance-monthly"
+        >
+          <span class="size-2 rounded-full bg-indigo-500" aria-hidden="true"></span
+          >{{ balance.monthly }}
+          do mês
+        </li>
+        <li
+          class="flex items-center gap-2 text-ink tabular-nums"
+          data-testid="credit-balance-extra"
+        >
+          <span class="size-2 rounded-full bg-cyan-400" aria-hidden="true"></span
+          >{{ balance.extra }}
+          extras
+        </li>
+      </ul>
+      <p class="mt-4 text-small text-muted" data-testid="credit-balance-renewal">
+        {{ balance.renewal }}
+      </p>
+      <span class="syn-tip-host mt-3">
+        <a
+          role="link"
+          aria-disabled="true"
+          tabindex="0"
+          class="text-[14px] font-semibold text-muted"
+          aria-describedby="tip-credit-statement"
+          data-testid="credit-balance-statement"
+          >Ver extrato</a
+        >
+        <span role="tooltip" id="tip-credit-statement" class="syn-tip">Em breve</span>
+      </span>
+    </div>
+  }
+} @else {
+  <div
+    class="syn-fade-in flex h-10 items-center gap-2 rounded-pill border border-danger-50 bg-danger-50 py-1 pr-1 pl-3 text-small text-danger-700"
+    role="alert"
+    data-testid="credit-balance"
+    data-state="error"
+  >
+    <lucide-icon [img]="errorIcon" [size]="16" [strokeWidth]="2" aria-hidden="true" />
+    <span data-testid="credit-balance-error-message">Não conseguimos carregar seu saldo.</span>
+    <button
+      type="button"
+      class="syn-btn syn-btn-secondary syn-btn-sm"
+      data-testid="credit-balance-retry"
+      (click)="retry()"
+    >
+      Tentar de novo
+    </button>
+  </div>
+}

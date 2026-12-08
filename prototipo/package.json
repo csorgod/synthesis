@@ -1,0 +1,54 @@
+{
+  "name": "synthesis-prototipo",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "ng lint",
+    "format:check": "prettier --check .",
+    "test:u1": "ng test --watch=false --include=\"src/app/core/**/*.spec.ts\" --include=\"src/app/shell/**/*.spec.ts\" --include=\"src/app/pages/**/*.spec.ts\"",
+    "test:tools": "node --test \"tools/tests/*.test.mjs\"",
+    "check:texts": "node tools/check-texts.mjs",
+    "build:image": "node tools/build-image.mjs",
+    "check:portability": "node tools/check-portability.mjs --image synthesis-prototipo:verify",
+    "e2e:u1": "node tools/verify-container.mjs",
+    "verify": "npx playwright install chromium firefox webkit && npm run lint && npm run format:check && npm run test:u1 && npm run test:tools && npm run check:texts && npm run build:image && npm run check:portability && npm run e2e:u1"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.12.0"
+  },
+  "packageManager": "npm@10.9.2",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "lucide-angular": "~1.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.10",
+    "@angular/cli": "^21.2.10",
+    "@angular/compiler-cli": "^21.2.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "~1.65.0",
+    "@tailwindcss/postcss": "~4.3.0",
+    "@vitest/coverage-v8": "~4.1.12",
+    "angular-eslint": "21.4.0",
+    "eslint": "^10.3.0",
+    "jsdom": "^28.0.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.8.1",
+    "tailwindcss": "~4.3.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "8.59.2",
+    "vitest": "^4.0.8"
+  }
+}

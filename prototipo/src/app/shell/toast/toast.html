@@ -1,0 +1,32 @@
+<div class="pointer-events-none fixed right-6 bottom-6 z-[60]" role="status" aria-live="polite">
+  @if (message(); as toast) {
+    <div
+      class="pointer-events-auto flex items-center gap-3 rounded-[14px] bg-navy-900 py-3 pr-3 pl-4 text-[14px] leading-5 text-white shadow-overlay"
+      animate.enter="syn-menu-enter"
+      animate.leave="syn-leave"
+      data-testid="toast"
+      (mouseenter)="pause()"
+      (mouseleave)="resume()"
+      (focusin)="pause()"
+      (focusout)="resume()"
+    >
+      <lucide-icon
+        [img]="icons[toast.tone]"
+        [size]="18"
+        [strokeWidth]="2"
+        class="text-success-500"
+        aria-hidden="true"
+      />
+      <span data-testid="toast-message">{{ toast.text }}</span>
+      <button
+        type="button"
+        class="ml-1 grid size-7 place-items-center rounded-full text-[#A5ADC8] transition-colors duration-150 hover:bg-white/10 hover:text-white"
+        aria-label="Fechar notificação"
+        data-testid="toast-close"
+        (click)="close()"
+      >
+        <lucide-icon [img]="closeIcon" [size]="16" [strokeWidth]="2" aria-hidden="true" />
+      </button>
+    </div>
+  }
+</div>

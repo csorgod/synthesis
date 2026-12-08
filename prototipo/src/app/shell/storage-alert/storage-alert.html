@@ -1,0 +1,22 @@
+@if (visible()) {
+  <div
+    class="mx-auto mt-6 flex w-full max-w-content items-center gap-3 rounded-card border border-[#FCD9A0] bg-warning-50 px-4 py-3 text-small text-warning-700"
+    role="alert"
+    animate.enter="syn-fade-in"
+    data-testid="storage-alert"
+  >
+    <lucide-icon [img]="icon" [size]="18" [strokeWidth]="2" aria-hidden="true" class="shrink-0" />
+    <p class="flex-1" data-testid="storage-alert-message">
+      O navegador não tem mais espaço para guardar seus dados. Restaure a demonstração para liberar
+      espaço.
+    </p>
+    <button
+      type="button"
+      class="syn-btn syn-btn-secondary syn-btn-sm"
+      data-testid="storage-alert-restore"
+      (click)="requestRestore($event)"
+    >
+      Restaurar demonstração
+    </button>
+  </div>
+}

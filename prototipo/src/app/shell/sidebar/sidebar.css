@@ -1,0 +1,60 @@
+.nav-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.nav-icon {
+  display: inline-flex;
+  color: var(--color-subtle);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nav-item:hover {
+  background: var(--color-soft);
+}
+
+.nav-item.is-active {
+  background: var(--color-indigo-50);
+  color: var(--color-indigo-600);
+}
+
+.nav-item.is-active .nav-icon {
+  color: var(--color-indigo-500);
+}
+
+/* Barra de 3 px à esquerda do item ativo. */
+.nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-indigo-500);
+}
+
+.nav-item.is-disabled {
+  color: var(--color-muted);
+}
+
+.nav-item.is-disabled:hover {
+  background: transparent;
+}
+
+.nav-item.is-disabled .nav-icon {
+  color: #b4b7c0;
+}
