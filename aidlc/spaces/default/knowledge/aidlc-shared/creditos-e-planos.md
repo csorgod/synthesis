@@ -44,6 +44,22 @@ Mesmo preço no mensal e no anual.
 
 A estimativa da tela de revisão segue a regra: personas × versões × perguntas. Mostrar sempre como aproximação ("cerca de").
 
+## Consumo dos recursos novos
+
+Os recursos adicionados em 07/12/2026 não têm consumo definido nas entregas. Para o protótipo, o grupo aprovou (07/12/2026) esta regra, que segue a mesma lógica de "1 crédito por resposta de persona":
+
+| Recurso | Consumo |
+|---|---|
+| Comparação com pesquisa real | Personas × perguntas da pesquisa (mesma regra dos estudos) |
+| Simulação de conversa em rede de contato | 1 crédito por fala de persona (uma conversa de 6 personas com 30 falas: cerca de 30 créditos) |
+| Análise de mercado | Valor fixo por cliente ou produto (sugestão: 20 créditos) |
+| Sugestão de personas, de funcionalidades e de campanhas | Incluídas, sem consumo |
+| Atualizar uma persona com comportamentos vencidos | Incluído, sem consumo |
+| Conversa com uma persona | 1 crédito por resposta |
+| Modo conversacional | Consome o mesmo que a ação equivalente feita pela interface; conversar sem rodar nada não consome |
+
+Toda ação que consome créditos mostra a estimativa antes, também no modo conversacional.
+
 ## Como aparece no protótipo
 
 - Saldo generoso visível na barra superior (sugestão: 2.000 créditos na agência de demonstração), para explorar sem preocupação.

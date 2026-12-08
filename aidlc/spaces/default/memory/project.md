@@ -65,20 +65,35 @@
 - DECIDED: identidade visual parte da apresentação financeira (índigo, Sora e Inter, logo "S"), que já foi inspirada no site relevanceai.com, e segue a mesma linha. Pessoas representadas por avatares próprios em pixel art (conversa com o time, 2026-12-07)
 - DECIDED: a interface é fluida e agradável: nenhuma mudança de estado é instantânea, tudo tem transição curta e suave, sem exagero; animações maiores só nos momentos de destaque (conversa com o time, 2026-12-07)
 - DECIDED: a stack de dados da visão de negócio (Kafka, Spark, lakehouse, Databricks, Power BI) não se aplica ao protótipo (conversa com o time, 2026-12-07)
+- DECIDED: definição do produto: o Synthesis transforma dados que o cliente já tem (pesquisas de mercado, bases de dados, redes sociais, relatórios de comportamento) em perfis vivos de público, com nome, história, motivações, dores e padrões de decisão. Não substitui pesquisa: dá profundidade, escala e narrativa ao que os números já dizem (conversa com o time, 2026-12-07)
+- DECIDED: o produto atende quatro situações, todas no MVP: negócio novo (dados públicos e redes sociais), produto novo de um negócio existente (dados internos mais mercado), campanha de marketing e post em rede social (conversa com o time, 2026-12-07)
+- DECIDED: antes de qualquer estudo, cada cliente e cada produto passa por uma análise de mercado: o que o usuário conta sobre o mercado mais uma pesquisa na internet sobre o mercado na região do cliente, concorrentes e possíveis conexões e sinergias com outros produtos e mercados (conversa com o time, 2026-12-07)
+- DECIDED: tudo o que a interface faz também pode ser feito 100% por conversa, sem usar as telas (conversa com o time, 2026-12-07)
+- DECIDED: o MVP sugere personas a partir dos dados conectados e sugere funcionalidades novas para o produto do cliente a partir das personas (conversa com o time, 2026-12-07)
+- DECIDED: o MVP acompanha tendências, memes e pessoas em alta e usa isso para sugerir campanhas de marketing (conversa com o time, 2026-12-07)
+- DECIDED: o MVP compara as respostas das personas com respostas reais de pesquisa e mostra um score de similaridade (conversa com o time, 2026-12-07)
+- DECIDED: cada resultado mostra um indicador por persona, de 0 a 100%, de quanto aquela pessoa veria o estímulo de forma positiva (conversa com o time, 2026-12-07)
+- DECIDED: o usuário escolhe o que quer medir em cada estudo, por exemplo aceitação do público, intenção de contratar o produto ou engajamento (conversa com o time, 2026-12-07)
+- DECIDED: o MVP simula conversas entre personas de uma mesma rede de contato (família, escola, amigos, bar e outras) (conversa com o time, 2026-12-07)
+- DECIDED: as personas têm comportamentos dinâmicos com prazo de validade: alguns comportamentos e referências são duradouros, muitos são passageiros e expiram (conversa com o time, 2026-12-07)
+- DECIDED: consumo de créditos dos recursos novos, menu com "Conversa" e "Tendências", termos "persona", "simulação" e "hipótese" liberados na interface, e três clientes de demonstração (fintech em lançamento, marca de cosméticos, rede de academias), conforme os arquivos de conhecimento (conversa com o time, 2026-12-07)
 
 ## Scope Overrides
 
-- Escopo atual: protótipo frontend sem chamadas reais de IA, sem integrações reais e sem cobrança real.
+- Escopo atual: protótipo frontend sem chamadas reais de IA, sem integrações reais, sem pesquisa real na internet e sem cobrança real. Tudo isso é simulado com dados de demonstração.
 - Fora do escopo agora: criadores de conteúdo e influenciadores (persona Rafael) e freelancers. Voltam numa fase posterior; outras verticais (games, música, editoras, político) não aparecem.
 
 ## Forbidden
 
 - NEVER copiar ilustrações, avatares, ícones ou outros assets da Relevance AI; ela é só inspiração (affirmed 2026-12-07)
-- NEVER usar marcas, empresas ou pessoas reais nos dados de demonstração (affirmed 2026-12-07)
+- NEVER usar marcas, empresas ou pessoas reais nos dados de demonstração, inclusive nas tendências e pessoas em alta (affirmed 2026-12-07)
 - NEVER implementar checkout real ou pedir dados de pagamento no protótipo (affirmed 2026-12-07)
 - NEVER chamar a moeda de "tokens" na interface; o nome é "créditos" (affirmed 2026-12-07)
 - NEVER chamar o comparativo de "teste A/B"; o nome é "comparativo entre versões" (affirmed 2026-12-07)
 - NEVER escrever "pague 10, leve 12" nem citar a quantidade de meses no plano anual; mostrar o valor e a economia em reais (affirmed 2026-12-07)
+- NEVER usar jargão de IA nos textos da interface (lista em `knowledge/aidlc-shared/textos-da-interface.md`) (affirmed 2026-12-07)
+- NEVER usar travessão nos textos da interface (affirmed 2026-12-07)
+- NEVER usar maneirismos típicos de texto gerado por IA nos textos da interface (lista em `knowledge/aidlc-shared/textos-da-interface.md`) (affirmed 2026-12-07)
 
 ## Mandated
 
@@ -86,6 +101,7 @@
 - ALWAYS apresentar o resultado de um estudo como simulação e hipótese, com a seção "como foi feito" (quantas personas e de quais fontes), nunca como previsão garantida (affirmed 2026-12-07)
 - ALWAYS mostrar a estimativa de créditos antes de o usuário rodar um estudo (affirmed 2026-12-07)
 - ALWAYS usar os preços, planos, cotas e pacotes de créditos da apresentação financeira, resumidos em `knowledge/aidlc-shared/creditos-e-planos.md` (affirmed 2026-12-07)
+- ALWAYS fazer a interface e os textos parecerem um SaaS comercial de verdade, à altura dos produtos que se contratam no mercado, e não uma versão genérica feita por IA (affirmed 2026-12-07)
 
 ## Corrections
 

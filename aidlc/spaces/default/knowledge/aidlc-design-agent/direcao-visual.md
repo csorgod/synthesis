@@ -2,7 +2,7 @@
 
 ## Tom
 
-Visualmente agradável e fluido, divertido de usar, sem perder o tom de plataforma profissional. Referência de inspiração: **relevanceai.com**. É só inspiração: nenhum asset, ilustração, avatar ou ícone dela é copiado. A apresentação financeira da Entrega 3 também foi feita a partir dessa referência, por isso as duas combinam; o protótipo segue a mesma linha.
+Visualmente agradável e fluido, divertido de usar, sem perder o tom de plataforma profissional. Precisa parecer um SaaS comercial de verdade, à altura dos produtos que se contratam no mercado, e não uma versão genérica feita por IA: nada de gradientes roxos aleatórios, brilhos (✨), cartões todos iguais ou textos de enfeite. Regras de texto em `../aidlc-shared/textos-da-interface.md`. Referência de inspiração: **relevanceai.com**. É só inspiração: nenhum asset, ilustração, avatar ou ícone dela é copiado. A apresentação financeira da Entrega 3 também foi feita a partir dessa referência, por isso as duas combinam; o protótipo segue a mesma linha.
 
 ## Suavidade acima de tudo
 
@@ -66,3 +66,14 @@ Cada persona sintética tem um avatar em pixel art, **criado para o Synthesis**:
 - **Créditos:** o saldo descendo ao rodar e subindo ao comprar extras.
 - **Telas vazias e de sucesso:** personas como ilustração.
 - **Microinterações:** hover em cartões, transições entre os passos do estudo e confirmações.
+- **Análise de mercado:** busca com fontes aparecendo uma a uma e o relatório se montando por seções.
+- **Conversa em rede de contato:** chat em grupo com os avatares, mensagens chegando com indicador de digitação, reações e linhas ligando quem concorda.
+
+## Elementos visuais dos recursos novos
+
+- **Indicador por persona (0 a 100%):** barra ou anel pequeno ao lado do avatar, com cor em escala (vermelho, âmbar, verde). No relatório, distribuição de todas as personas num gráfico.
+- **Score de similaridade:** medidor grande com o número geral e, abaixo, a comparação pergunta a pergunta (barras lado a lado: pessoas reais e personas).
+- **Comportamentos duradouros e passageiros:** etiquetas diferentes na ficha da persona; os passageiros mostram a data de validade e, vencidos, ficam esmaecidos com a ação "Atualizar".
+- **Tendências:** cartões com o tempo de vida estimado (por exemplo, uma barra de "esfriando") e a relevância para cada cliente.
+- **Redes de contato:** grupos de avatares com um rótulo (Família, Escola, Amigos, Bar).
+- **Modo conversacional:** visual de chat de produto profissional, com cartões clicáveis do que foi criado. Nada de ícones de robô ou brilhos.

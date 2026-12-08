@@ -1,6 +1,6 @@
 # Conhecimento do projeto Synthesis
 
-Contexto que todos os agentes do AI-DLC leem antes de trabalhar. Resume o que o grupo decidiu nas entregas da disciplina e nas conversas sobre o protótipo (até 07/12/2026). Os documentos originais continuam nas pastas das entregas; aqui ficam só o resumo e as decisões.
+Contexto que todos os agentes do AI-DLC leem antes de trabalhar. Resume o que o grupo decidiu nas entregas da disciplina e nas conversas sobre o protótipo (até 07/12/2026). A definição atual do produto está em `visao-do-produto.md` e prevalece sobre as versões anteriores das entregas. Os documentos originais continuam nas pastas das entregas; aqui ficam só o resumo e as decisões.
 
 ## O que tem aqui
 
@@ -10,6 +10,7 @@ Contexto que todos os agentes do AI-DLC leem antes de trabalhar. Resume o que o 
 | [escopo-do-prototipo.md](escopo-do-prototipo.md) | Objetivo do protótipo, o que entra e o que fica fora, telas e fluxos |
 | [creditos-e-planos.md](creditos-e-planos.md) | Planos, preços, créditos, pacotes extras e como aparecem no protótipo |
 | [arquitetura-e-deploy.md](arquitetura-e-deploy.md) | Stack, organização do código, dados simulados e publicação na AWS |
+| [textos-da-interface.md](textos-da-interface.md) | Como escrever os textos da plataforma: sem jargão de IA, sem travessão, sem maneirismos |
 
 Por agente:
 

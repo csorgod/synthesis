@@ -15,6 +15,8 @@
 - **Dados de demonstração** carregados na primeira visita: uma agência fictícia no Business, três clientes fictícios, audiências, personas, estudos concluídos e um em andamento.
 - **Resultados simulados de forma determinística** a partir do que o usuário enviou (ver `escopo-do-prototipo.md`).
 - **Execução em segundo plano simulada:** estudos aprofundados avançam por temporizador e aparecem na bandeja; o progresso continua se o usuário navegar para outra tela.
+- **Modo conversacional simulado:** um reconhecedor de intenções no navegador (palavras-chave e padrões) aciona os mesmos serviços que a interface usa. Assim a conversa e as telas sempre mostram os mesmos dados.
+- **Datas relativas nos dados de demonstração:** validades de comportamentos passageiros e tendências são calculadas a partir da data de hoje, para a demonstração sempre ter itens válidos, perto de vencer e vencidos.
 - **Envio de arquivos:** o arquivo é lido no navegador só para gerar a prévia (imagem, PDF, texto, HTML); nada é enviado a servidor.
 
 ## Deploy

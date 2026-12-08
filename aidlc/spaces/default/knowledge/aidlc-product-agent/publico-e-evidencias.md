@@ -15,6 +15,8 @@ Persona primária da Entrega 2 (`segunda_entrega/mapa-de-empatia.md`), aplicada 
 - Precisa de: resposta rápida e confiável, uso sem consultoria, explicação do porquê.
 - Frase: "Eu sei que precisaria validar antes, mas contratar pesquisa formal está totalmente fora da nossa realidade. Acabo lançando e rezando."
 
+Os clientes de uma agência chegam em quatro situações, e o MVP atende todas: negócio novo (só dados públicos e redes sociais), produto novo de um negócio existente (dados internos mais mercado), campanha de marketing e post em rede social. Para cada cliente e produto, a agência começa pela análise de mercado (ver `../aidlc-shared/visao-do-produto.md`).
+
 Momento de uso típico (jornada da Entrega 2): escolher entre dois conceitos criativos com prazo de 5 dias, antes de aprovar a verba de mídia, e apresentar o relatório ao cliente.
 
 Fricções e respostas da jornada:
