@@ -14,19 +14,19 @@ import { filter } from 'rxjs';
 
 import { DEMO_STORE } from '../../core/demo-store/demo-store.api';
 import { SESSION_CONTEXT } from '../../core/session/session-context';
+import { SynToast } from '../../shared/ui/toast/toast';
 import { RestoreDialog } from '../restore-dialog/restore-dialog';
 import { Sidebar } from '../sidebar/sidebar';
 import { StorageAlert } from '../storage-alert/storage-alert';
-import { Toast } from '../toast/toast';
 import { Topbar } from '../topbar/topbar';
 
 /**
  * Casca da aplicação: barra superior, menu lateral, avisos de armazenamento, área de
- * conteúdo com as rotas, confirmação de restauração e notificações.
+ * conteúdo com as rotas, confirmação de restauração e a pilha de notificações do kit.
  */
 @Component({
   selector: 'syn-app-shell',
-  imports: [RouterOutlet, Sidebar, Topbar, StorageAlert, RestoreDialog, Toast],
+  imports: [RouterOutlet, Sidebar, Topbar, StorageAlert, RestoreDialog, SynToast],
   templateUrl: './app-shell.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,13 +36,14 @@ export class AppShell {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private returnFocusTo: HTMLElement | null = null;
 
   protected readonly isMemoryMode = computed(() => this.store.mode() === 'memory');
   protected readonly workspaceName = computed(
     () => this.sessionContext.session()?.workspaceName ?? '',
   );
   protected readonly restoreOpen = signal(false);
+  /** Quem abriu a restauração; o modal devolve o foco a ele ao fechar (BR5.2). */
+  protected readonly restoreOrigin = signal<HTMLElement | null>(null);
   /** Trocar a chave recria a área de rotas, o que recarrega a tela atual. */
   private readonly outletKey = signal(0);
   protected readonly outletKeys = computed(() => [this.outletKey()]);
@@ -60,15 +61,12 @@ export class AppShell {
   }
 
   protected openRestore(origin: HTMLElement): void {
-    this.returnFocusTo = origin;
+    this.restoreOrigin.set(origin);
     this.restoreOpen.set(true);
   }
 
   protected closeRestore(): void {
     this.restoreOpen.set(false);
-    const target = this.returnFocusTo;
-    this.returnFocusTo = null;
-    target?.focus();
   }
 
   protected reloadRoute(): void {

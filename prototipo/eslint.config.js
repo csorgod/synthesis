@@ -85,6 +85,31 @@ module.exports = defineConfig([
     },
   },
   {
+    // O kit recebe dados só por entradas: de core/ entram só os formatos, os erros (C0) e o
+    // gerador com semente; telas, casca e dados de demonstração ficam de fora
+    // (security-design.md da U2, NFR11.2). Vale também para os testes do kit. O padrão só
+    // olha caminhos relativos: sem o `^\.{1,2}/`, `@angular/core/testing` também casaria.
+    files: ['src/app/shared/ui/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^\\.{1,2}/(.*/)?core/(?!format$|errors/|demo-store/seeded-random$)',
+              message:
+                'O kit recebe dados por entradas; de core/ só format, errors/ e seeded-random.',
+            },
+            {
+              regex: '(^|/)(pages|shell|demo-data)/',
+              message: 'O kit não depende de telas, da casca nem dos dados de demonstração.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {},

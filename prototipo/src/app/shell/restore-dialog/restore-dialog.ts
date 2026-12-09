@@ -1,24 +1,19 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  effect,
-  inject,
-  input,
-  output,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 
 import { DEMO_STORE } from '../../core/demo-store/demo-store.api';
-import { ToastService } from '../toast/toast.service';
+import { SynButton } from '../../shared/ui/button/button';
+import { SynModal } from '../../shared/ui/modal/modal';
+import { ToastService } from '../../shared/ui/toast/toast.service';
 
 /**
- * Confirmação de "Restaurar demonstração" (F4). Prende o foco enquanto está aberta,
- * fecha com Esc e avisa a casca para devolver o foco a quem abriu.
+ * Confirmação de "Restaurar demonstração" (F4), sobre o modal do kit desde a U2 (F10):
+ * o foco entra em "Cancelar", fica preso, Esc fecha e o foco volta a quem abriu. Durante a
+ * restauração o modal fica ocupado e não fecha; se a restauração falhar, aparece a
+ * notificação de erro e a janela continua aberta para tentar de novo.
  */
 @Component({
   selector: 'syn-restore-dialog',
+  imports: [SynModal, SynButton],
   templateUrl: './restore-dialog.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,22 +22,22 @@ export class RestoreDialog {
   private readonly toasts = inject(ToastService);
 
   readonly open = input(false);
+  /** Quem recebe o foco quando a janela fecha. */
+  readonly returnFocus = input<HTMLElement | null>(null);
   readonly closed = output<void>();
   readonly restored = output<void>();
 
   protected readonly busy = signal(false);
-  private readonly cancelButton = viewChild<ElementRef<HTMLButtonElement>>('cancelButton');
-  private readonly confirmButton = viewChild<ElementRef<HTMLButtonElement>>('confirmButton');
-
-  constructor() {
-    // Ao abrir, o foco vai para "Cancelar", a escolha que não muda nada.
-    effect(() => {
-      this.cancelButton()?.nativeElement.focus();
-    });
-  }
 
   protected cancel(): void {
     if (!this.busy()) {
+      this.closed.emit();
+    }
+  }
+
+  /** O modal fechou sozinho (Esc, fundo ou "Fechar"): a casca precisa saber. */
+  protected onModalClosed(): void {
+    if (this.open()) {
       this.closed.emit();
     }
   }
@@ -54,45 +49,19 @@ export class RestoreDialog {
     this.busy.set(true);
     try {
       await this.store.restoreDemo();
-      this.toasts.show('Demonstração restaurada.');
-      this.restored.emit();
-    } finally {
+    } catch (error) {
+      // A janela continua aberta; o erro fica registrado para quem investiga.
+      console.warn('syn-restore-dialog: falha ao restaurar a demonstração.', error);
       this.busy.set(false);
-      this.closed.emit();
-    }
-  }
-
-  protected onKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.cancel();
+      this.toasts.show({
+        tone: 'error',
+        message: 'Não foi possível restaurar a demonstração. Tente de novo.',
+      });
       return;
     }
-    if (event.key === 'Tab') {
-      this.trapFocus(event);
-    }
-  }
-
-  private trapFocus(event: KeyboardEvent): void {
-    const first = this.cancelButton()?.nativeElement;
-    const last = this.confirmButton()?.nativeElement;
-    if (!first || !last) {
-      return;
-    }
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || !this.isInside(active))) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && (active === last || !this.isInside(active))) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
-  private isInside(element: Element | null): boolean {
-    return (
-      element === this.cancelButton()?.nativeElement ||
-      element === this.confirmButton()?.nativeElement
-    );
+    this.busy.set(false);
+    this.toasts.show({ tone: 'success', message: 'Demonstração restaurada.' });
+    this.restored.emit();
+    this.closed.emit();
   }
 }

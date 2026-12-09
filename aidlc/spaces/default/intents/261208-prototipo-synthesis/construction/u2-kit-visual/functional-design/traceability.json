@@ -1,0 +1,53 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-kit-visual",
+  "upstream_ids": [
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.4.4",
+    "AC9.2.1",
+    "AC9.2.2",
+    "AC9.2.3",
+    "AC22.4.1",
+    "AC22.4.2",
+    "AC22.4.3",
+    "AC22.5.1",
+    "AC22.5.2"
+  ],
+  "coverage": [
+    { "id": "AC1.4.1", "status": "N/A", "target": "u9-estudos" },
+    { "id": "AC1.4.2", "status": "OK", "target": "BR7.3" },
+    { "id": "AC1.4.3", "status": "OK", "target": "BR7.1, BR7.2" },
+    { "id": "AC1.4.4", "status": "N/A", "target": "u9-estudos" },
+    { "id": "AC9.2.1", "status": "N/A", "target": "u9-estudos" },
+    { "id": "AC9.2.2", "status": "N/A", "target": "u9-estudos" },
+    { "id": "AC9.2.3", "status": "N/A", "target": "u9-estudos" },
+    { "id": "AC22.4.1", "status": "OK", "target": "BR1.4" },
+    { "id": "AC22.4.2", "status": "OK", "target": "BR1.1, BR1.2, BR1.3, BR8.1" },
+    { "id": "AC22.4.3", "status": "OK", "target": "BR3.1, BR4.2" },
+    { "id": "AC22.5.1", "status": "OK", "target": "BR2.1, BR11.1, BR9.1" },
+    { "id": "AC22.5.2", "status": "OK", "target": "BR2.2, BR2.3, BR2.4, BR2.5, BR2.6" }
+  ],
+  "reverse": [
+    { "id": "BR2.7", "status": "N/A", "target": "gráficos com tabela equivalente, origem FR11.2 e NFR5; histórias de relatório são da U10" },
+    { "id": "BR3.2", "status": "N/A", "target": "limites do indicador, origem FR11.2; histórias de relatório são da U10" },
+    { "id": "BR3.3", "status": "N/A", "target": "escala de cor do indicador, origem FR11.2; histórias de relatório são da U10" },
+    { "id": "BR3.4", "status": "N/A", "target": "formato pt-BR dos números, origem NFR6" },
+    { "id": "BR4.1", "status": "N/A", "target": "avatar determinístico, origem NFR13 e design-system-mapping.md" },
+    { "id": "BR4.3", "status": "N/A", "target": "regra técnica de robustez do avatar, origem NFR7" },
+    { "id": "BR5.1", "status": "N/A", "target": "regra técnica de sobreposição, origem NFR5" },
+    { "id": "BR5.2", "status": "N/A", "target": "retorno do foco, origem NFR5" },
+    { "id": "BR5.3", "status": "N/A", "target": "regra técnica de ação carregando, origem NFR7" },
+    { "id": "BR5.4", "status": "N/A", "target": "tempo das notificações, origem FR1.7 e interaction-spec.md" },
+    { "id": "BR5.5", "status": "N/A", "target": "fila de notificações, origem NFR4" },
+    { "id": "BR5.6", "status": "N/A", "target": "erro de campo, origem NFR5" },
+    { "id": "BR5.7", "status": "N/A", "target": "texto nunca vira HTML, origem NFR8; história US22.7 é de outras unidades" },
+    { "id": "BR6.1", "status": "N/A", "target": "gráfico sem dados, origem FR1.6" },
+    { "id": "BR6.2", "status": "N/A", "target": "entrada das barras, origem FR1.7" },
+    { "id": "BR6.3", "status": "N/A", "target": "limite de avatares na cena, origem NFR4; usada por US9.2 na U9" },
+    { "id": "BR6.4", "status": "N/A", "target": "laço da cena, origem NFR13; usada por US9.2 na U9" },
+    { "id": "BR9.2", "status": "N/A", "target": "troca das peças da U1, resposta Q2 de functional-design-questions.md" },
+    { "id": "BR10.1", "status": "N/A", "target": "página /kit, resposta Q1 de functional-design-questions.md" }
+  ]
+}

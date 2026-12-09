@@ -48,7 +48,7 @@ describe('syn-storage-alert', () => {
     expect(query(fixture, 'storage-alert-message')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'O navegador não tem mais espaço para guardar seus dados. Restaure a demonstração para liberar espaço.',
     );
-    expect(query(fixture, 'storage-alert-restore')?.textContent?.trim()).toBe(
+    expect(query(fixture, 'storage-alert-action')?.textContent?.trim()).toBe(
       'Restaurar demonstração',
     );
   });
@@ -58,7 +58,7 @@ describe('syn-storage-alert', () => {
     const requested: HTMLElement[] = [];
     fixture.componentInstance.restoreRequested.subscribe((origin) => requested.push(origin));
 
-    const button = query(fixture, 'storage-alert-restore');
+    const button = query(fixture, 'storage-alert-action');
     button?.click();
 
     expect(requested).toEqual([button]);

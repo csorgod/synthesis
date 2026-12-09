@@ -8,20 +8,27 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { CircleX, LucideAngularModule } from 'lucide-angular';
-
 import { BalanceLoader } from '../../core/credits/balance-loader';
 import { CREDITS_API, renewsInDays } from '../../core/credits/credits.api';
 import { DEMO_STORE } from '../../core/demo-store/demo-store.api';
+import { ServiceError } from '../../core/errors/service-error';
 import { formatInteger, renewalLabel } from '../../core/format';
+import { SynErrorState } from '../../shared/ui/error-state/error-state';
 
 const RING_RADIUS = 14;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
+/** Texto da pílula quando o saldo não carrega; o erro real já foi registrado pelo carregador. */
+const LOAD_ERROR = new ServiceError({
+  code: 'SIMULATED_FAILURE',
+  message: 'Não conseguimos carregar seu saldo.',
+  action: { kind: 'retry', label: 'Tentar de novo' },
+});
+
 /** Pílula de saldo da barra superior (F3, E2), com o detalhe do saldo ao clicar. */
 @Component({
   selector: 'syn-credit-balance',
-  imports: [LucideAngularModule],
+  imports: [SynErrorState],
   templateUrl: './credit-balance.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -36,7 +43,7 @@ export class CreditBalance {
 
   protected readonly loader = new BalanceLoader(inject(CREDITS_API));
   protected readonly detailOpen = signal(false);
-  protected readonly errorIcon = CircleX;
+  protected readonly loadError = LOAD_ERROR;
   protected readonly ringLength = RING_LENGTH;
 
   protected readonly view = computed(() => {

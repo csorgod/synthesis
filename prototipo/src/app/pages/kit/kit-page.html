@@ -1,0 +1,652 @@
+<section
+  class="mx-auto w-full max-w-content pt-8"
+  animate.enter="syn-route-enter"
+  data-testid="kit-page"
+>
+  <header class="mb-7">
+    <h1 class="text-h1" data-testid="kit-title">Kit visual</h1>
+    <p class="mt-1 text-muted">
+      As peças de tela do Synthesis, com dados fictícios. Esta página não grava nada.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-[168px_minmax(0,1fr)] items-start gap-8">
+    <nav aria-label="Seções do kit" class="sticky top-24" data-testid="kit-index">
+      <ul class="flex flex-col gap-0.5">
+        @for (section of data.KIT_SECTIONS; track section.id) {
+          <li>
+            <button
+              type="button"
+              class="w-full rounded-control px-3 py-1.5 text-left text-small text-muted transition-colors duration-150 hover:bg-soft hover:text-navy-900"
+              [attr.data-testid]="'kit-index-' + section.id"
+              (click)="goTo(section.id)"
+            >
+              {{ section.title }}
+            </button>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="flex min-w-0 flex-col gap-10">
+      <!-- Botões -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-botoes-title"
+        data-testid="kit-section-botoes"
+      >
+        <h2 id="kit-botoes-title" class="mb-5 text-h2">Botões</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          @for (item of data.KIT_BUTTON_VARIANTS; track item.variant) {
+            <button
+              type="button"
+              synButton
+              [variant]="item.variant"
+              [attr.data-testid]="'kit-button-' + item.variant"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          @for (item of data.KIT_BUTTON_SIZES; track item.size) {
+            <button
+              type="button"
+              synButton
+              variant="secondary"
+              [size]="item.size"
+              [attr.data-testid]="'kit-button-size-' + item.size"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            synButton
+            icon="plus"
+            [loading]="buttonLoading()"
+            data-testid="kit-button-loading"
+            (pressed)="simulateLoading()"
+          >
+            Salvar estudo
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            disabled
+            data-testid="kit-button-disabled"
+          >
+            Exportar PDF
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="ghost"
+            icon="pencil"
+            aria-label="Editar estudo"
+            data-testid="kit-button-icon"
+          ></button>
+          <a synButton variant="secondary" icon="house" routerLink="/" data-testid="kit-button-link"
+            >Voltar ao Início</a
+          >
+        </div>
+      </section>
+
+      <!-- Cartões e cartões de escolha -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-cartoes-title"
+        data-testid="kit-section-cartoes"
+      >
+        <h2 id="kit-cartoes-title" class="mb-5 text-h2">Cartões e escolhas</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <syn-card title="Academia Bairro Alto" testId="kit-card">
+            Três produtos e cinco estudos neste mês.
+          </syn-card>
+          <syn-card
+            title="Cartão sem anuidade"
+            interactive
+            testId="kit-card-interactive"
+            (opened)="cardOpenCount.set(cardOpenCount() + 1)"
+          >
+            Cartão clicável. Aberto {{ cardOpenCount() }} vezes.
+          </syn-card>
+        </div>
+        <div class="mt-6">
+          <syn-choice-group
+            label="Tipo de estudo"
+            testId="kit-choice"
+            [columns]="2"
+            [options]="data.KIT_CHOICES"
+            [(selected)]="choice"
+          />
+        </div>
+      </section>
+
+      <!-- Etiquetas, chips e abas -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-etiquetas-title"
+        data-testid="kit-section-etiquetas"
+      >
+        <h2 id="kit-etiquetas-title" class="mb-5 text-h2">Etiquetas, chips e abas</h2>
+        <div class="flex flex-wrap gap-2">
+          @for (tag of data.KIT_TAGS; track tag.tone) {
+            <syn-tag [tone]="tag.tone" [label]="tag.label" [testId]="'kit-tag-' + tag.tone" />
+          }
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <syn-chip
+            label="Só quem já comprou"
+            testId="kit-chip-toggle"
+            [(selected)]="chipSelected"
+          />
+          @for (chip of chips(); track chip; let index = $index) {
+            <syn-chip
+              removable
+              [label]="chip"
+              [testId]="'kit-chip-' + index"
+              (removed)="removeChip(chip)"
+            />
+          }
+          @if (chips().length < data.KIT_CHIPS.length) {
+            <button
+              type="button"
+              synButton
+              variant="ghost"
+              size="sm"
+              icon="rotate-ccw"
+              data-testid="kit-chips-reset"
+              (pressed)="resetChips()"
+            >
+              Voltar os filtros
+            </button>
+          }
+        </div>
+        <div class="mt-3 max-w-[360px]">
+          <syn-chip removable testId="kit-chip-long" [label]="data.KIT_LONG_CHIP" />
+        </div>
+        <div class="mt-6">
+          <syn-tabs
+            label="Seções do relatório"
+            testId="kit-tabs"
+            [tabs]="data.KIT_TABS"
+            [(active)]="activeTab"
+          >
+            @for (tab of data.KIT_TABS; track tab.id) {
+              <syn-tab-panel [tabId]="tab.id">
+                <p class="text-ink">{{ data.KIT_TAB_TEXT[tab.id] }}</p>
+              </syn-tab-panel>
+            }
+          </syn-tabs>
+        </div>
+      </section>
+
+      <!-- Campos -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-campos-title"
+        data-testid="kit-section-campos"
+      >
+        <h2 id="kit-campos-title" class="mb-5 text-h2">Campos</h2>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-5">
+          <syn-field
+            label="Nome do estudo"
+            hint="Aparece no relatório e na lista de estudos."
+            required
+            testId="kit-field-name"
+            [maxLength]="80"
+            [(value)]="studyName"
+          />
+          <syn-field
+            label="E-mail para o relatório"
+            kind="email"
+            testId="kit-field-email"
+            [error]="emailError()"
+            [(value)]="email"
+          />
+          <syn-field
+            label="Quantidade de personas"
+            kind="number"
+            testId="kit-field-count"
+            [(value)]="personaCount"
+          />
+          <syn-field
+            label="Segmento do cliente"
+            kind="select"
+            testId="kit-field-segment"
+            [options]="data.KIT_SEGMENTS"
+            [(value)]="segment"
+          />
+          <div class="col-span-2">
+            <syn-field
+              label="Briefing"
+              kind="textarea"
+              placeholder="Conte o que você quer descobrir com este estudo."
+              testId="kit-field-briefing"
+              [maxLength]="600"
+              [(value)]="briefing"
+            />
+          </div>
+          <syn-field
+            label="O que medir"
+            kind="radio"
+            testId="kit-field-goal"
+            [options]="data.KIT_GOALS"
+            [(value)]="goal"
+          />
+          <syn-field
+            label="Avisar quando o estudo terminar"
+            kind="checkbox"
+            testId="kit-field-notify"
+            [(checked)]="acceptTerms"
+          />
+        </div>
+      </section>
+
+      <!-- Modal, painel e notificação -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-sobreposicoes-title"
+        data-testid="kit-section-sobreposicoes"
+      >
+        <h2 id="kit-sobreposicoes-title" class="mb-5 text-h2">Modal, painel e notificação</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            data-testid="kit-open-modal"
+            (pressed)="modalOpen.set(true)"
+          >
+            Abrir modal
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            data-testid="kit-open-panel"
+            (pressed)="panelOpen.set(true)"
+          >
+            Abrir painel
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            data-testid="kit-toast-success"
+            (pressed)="showToast('success')"
+          >
+            Mostrar notificação
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            data-testid="kit-toast-action"
+            (pressed)="showToast('action')"
+          >
+            Notificação com ação
+          </button>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            data-testid="kit-toast-error"
+            (pressed)="showToast('error')"
+          >
+            Notificação de erro
+          </button>
+        </div>
+      </section>
+
+      <!-- Carregamento, vazio e erro -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-estados-title"
+        data-testid="kit-section-estados"
+      >
+        <h2 id="kit-estados-title" class="mb-5 text-h2">Carregamento, vazio e erro</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <syn-skeleton shape="lines" testId="kit-skeleton-lines" />
+          <syn-skeleton shape="avatar-row" testId="kit-skeleton-avatars" />
+          <syn-skeleton shape="card" testId="kit-skeleton-card" />
+          <syn-skeleton shape="chart" testId="kit-skeleton-chart" />
+        </div>
+        <div class="mt-6 grid grid-cols-2 gap-6">
+          <syn-empty-state
+            title="Nenhum estudo ainda"
+            reason="Os estudos que você criar aparecem aqui."
+            actionLabel="Criar estudo"
+            actionIcon="plus"
+            [headingLevel]="3"
+            testId="kit-empty"
+            (action)="emptyActionCount.set(emptyActionCount() + 1)"
+          />
+          <div class="flex flex-col gap-4">
+            <syn-error-state
+              testId="kit-error-retry"
+              [error]="data.KIT_ERRORS.retryable"
+              (action)="retryCount.set(retryCount() + 1)"
+            />
+            <syn-error-state
+              layout="inline"
+              testId="kit-error-final"
+              [error]="data.KIT_ERRORS.final"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Indicador de passos -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-passos-title"
+        data-testid="kit-section-passos"
+      >
+        <h2 id="kit-passos-title" class="mb-5 text-h2">Indicador de passos</h2>
+        <syn-stepper
+          label="Novo estudo"
+          testId="kit-stepper"
+          [steps]="data.KIT_STEPS"
+          [current]="step()"
+          (stepChange)="step.set($event)"
+        />
+        <div class="mt-6">
+          <syn-stepper
+            label="Leitura do arquivo"
+            testId="kit-stepper-error"
+            [steps]="data.KIT_STEPS_WITH_ERROR"
+            [current]="1"
+          />
+        </div>
+      </section>
+
+      <!-- Avatares -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-avatares-title"
+        data-testid="kit-section-avatares"
+      >
+        <h2 id="kit-avatares-title" class="mb-5 text-h2">Avatares</h2>
+        <ul class="grid grid-cols-8 gap-4" data-testid="kit-avatar-grid">
+          @for (persona of data.KIT_PERSONAS; track persona.id) {
+            <li class="flex flex-col items-center gap-1.5">
+              <syn-persona-avatar
+                [avatarSeed]="persona.avatarSeed"
+                [name]="persona.name"
+                [size]="48"
+                testId="kit-avatar"
+              />
+              <span class="max-w-full truncate text-tiny text-muted" aria-hidden="true">{{
+                persona.name
+              }}</span>
+            </li>
+          }
+        </ul>
+        <div class="mt-6 flex flex-wrap items-end gap-6">
+          @for (size of data.KIT_AVATAR_SIZES; track size) {
+            <div class="flex flex-col items-center gap-1.5">
+              <syn-persona-avatar
+                [avatarSeed]="data.KIT_PERSONAS[0].avatarSeed"
+                [name]="data.KIT_PERSONAS[0].name"
+                [size]="size"
+                [testId]="'kit-avatar-size-' + size"
+              />
+              <span class="text-tiny text-muted">{{ size }} px</span>
+            </div>
+          }
+        </div>
+        <div class="mt-6 flex flex-wrap items-end gap-6">
+          @for (item of data.KIT_AVATAR_STATES; track item.state) {
+            <div class="flex flex-col items-center gap-1.5">
+              <syn-persona-avatar
+                [avatarSeed]="data.KIT_PERSONAS[1].avatarSeed"
+                [name]="data.KIT_PERSONAS[1].name"
+                [size]="64"
+                [state]="item.state"
+                [testId]="'kit-avatar-state-' + item.state"
+              />
+              <span class="text-tiny text-muted">{{ item.label }}</span>
+            </div>
+          }
+          <div class="flex flex-col items-center gap-1.5">
+            <syn-persona-avatar [size]="64" name="Persona sem dados" testId="kit-avatar-neutral" />
+            <span class="text-tiny text-muted">Neutro</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Indicadores e números -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-indicadores-title"
+        data-testid="kit-section-indicadores"
+      >
+        <h2 id="kit-indicadores-title" class="mb-5 text-h2">Indicadores e números</h2>
+        <div class="grid grid-cols-2 gap-8">
+          <div class="flex flex-col gap-3">
+            @for (sample of data.KIT_INDICATOR_SAMPLES; track sample.label) {
+              <syn-indicator-bar
+                [value]="sample.value"
+                [label]="sample.label"
+                [testId]="'kit-indicator-' + $index"
+              />
+            }
+            <syn-indicator-bar
+              [value]="81"
+              label="Versão preferida"
+              tone="winner"
+              testId="kit-indicator-winner"
+            />
+            <syn-indicator-bar
+              [value]="40"
+              label="Sem escala"
+              tone="neutral"
+              size="sm"
+              testId="kit-indicator-neutral"
+            />
+          </div>
+          <div class="flex flex-col gap-4">
+            <syn-indicator-bar
+              label="Valor que muda"
+              testId="kit-indicator-live"
+              [value]="indicatorValue()"
+            />
+            <p class="text-small text-muted" data-testid="kit-indicator-input">
+              Valor recebido: {{ indicatorInputLabel() }}
+            </p>
+            <div>
+              <button
+                type="button"
+                synButton
+                variant="secondary"
+                size="sm"
+                data-testid="kit-indicator-next"
+                (pressed)="nextIndicator()"
+              >
+                Mudar o valor
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          @for (item of data.KIT_CONFIDENCE; track item.level) {
+            <syn-confidence-badge
+              [level]="item.level"
+              [reason]="item.reason"
+              [testId]="'kit-confidence-' + item.level"
+            />
+          }
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-6">
+          <p class="flex flex-col">
+            <span class="font-display text-display text-navy-900"
+              ><syn-count-up testId="kit-count" [value]="countValue()"
+            /></span>
+            <span class="text-small text-muted">créditos disponíveis</span>
+          </p>
+          <p class="flex flex-col">
+            <span class="font-display text-h1 text-navy-900"
+              ><syn-count-up testId="kit-count-percent" format="percent" [value]="72"
+            /></span>
+            <span class="text-small text-muted">veriam a versão B de forma positiva</span>
+          </p>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            size="sm"
+            data-testid="kit-count-next"
+            (pressed)="nextCount()"
+          >
+            Mudar o saldo
+          </button>
+        </div>
+      </section>
+
+      <!-- Gráficos -->
+      <section
+        class="syn-card p-6"
+        aria-labelledby="kit-graficos-title"
+        data-testid="kit-section-graficos"
+      >
+        <h2 id="kit-graficos-title" class="mb-5 text-h2">Gráficos</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <syn-bar-chart
+            caption="Aceitação por versão"
+            testId="kit-bar-chart"
+            [series]="data.KIT_BAR_SERIES"
+          />
+          <syn-distribution-chart
+            caption="Distribuição do indicador entre as personas"
+            testId="kit-distribution"
+            [values]="data.KIT_DISTRIBUTION"
+          />
+          <syn-gauge
+            caption="Similaridade com a pesquisa real"
+            testId="kit-gauge"
+            [value]="data.KIT_GAUGE_VALUE"
+          />
+          <syn-paired-bars
+            caption="Personas e pesquisa real"
+            testId="kit-paired"
+            [pairs]="data.KIT_PAIRS"
+          />
+        </div>
+        <h3 class="mt-8 mb-4 text-h3">Sem dados</h3>
+        <div class="grid grid-cols-2 gap-6">
+          <syn-bar-chart
+            caption="Aceitação por versão"
+            testId="kit-bar-chart-empty"
+            [series]="[]"
+          />
+          <syn-distribution-chart
+            caption="Distribuição do indicador"
+            testId="kit-distribution-empty"
+            [values]="[]"
+          />
+          <syn-gauge caption="Similaridade" testId="kit-gauge-empty" [value]="null" />
+          <syn-paired-bars
+            caption="Personas e pesquisa real"
+            testId="kit-paired-empty"
+            [pairs]="[]"
+          />
+        </div>
+      </section>
+
+      <!-- Cena das personas -->
+      <section class="syn-card p-6" aria-labelledby="kit-cena-title" data-testid="kit-section-cena">
+        <h2 id="kit-cena-title" class="mb-5 text-h2">Cena das personas</h2>
+        <div class="flex flex-wrap items-center gap-4">
+          <p class="text-small text-muted" data-testid="kit-scene-status">
+            {{ sceneDone() ? 'Simulação concluída.' : 'Simulação em andamento: 40%.' }}
+          </p>
+          <button
+            type="button"
+            synButton
+            variant="secondary"
+            size="sm"
+            data-testid="kit-scene-toggle"
+            (pressed)="toggleScene()"
+          >
+            {{ sceneDone() ? 'Rodar de novo' : 'Concluir a simulação' }}
+          </button>
+        </div>
+        <div class="mt-4 flex justify-center">
+          <syn-persona-scene
+            testId="kit-scene"
+            [personas]="data.KIT_SCENE_PERSONAS"
+            [lines]="data.KIT_SCENE_LINES"
+            [agreements]="data.KIT_SCENE_AGREEMENTS"
+            [progress]="sceneProgress()"
+          />
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<syn-modal
+  title="Excluir este estudo?"
+  size="sm"
+  testId="kit-modal"
+  [busy]="modalBusy()"
+  [(open)]="modalOpen"
+>
+  <p class="text-ink">O estudo e o relatório saem da lista. Os créditos usados não voltam.</p>
+  <div class="mt-6 flex justify-end gap-3">
+    <button
+      type="button"
+      synButton
+      variant="ghost"
+      data-testid="kit-modal-cancel"
+      [disabled]="modalBusy()"
+      (pressed)="modalOpen.set(false)"
+    >
+      Cancelar
+    </button>
+    <button
+      type="button"
+      synButton
+      variant="danger"
+      data-testid="kit-modal-confirm"
+      [loading]="modalBusy()"
+      (pressed)="confirmDelete()"
+    >
+      Excluir estudo
+    </button>
+  </div>
+</syn-modal>
+
+<syn-side-panel title="Detalhes da persona" testId="kit-panel" [(open)]="panelOpen">
+  <div class="flex items-center gap-4">
+    <syn-persona-avatar
+      [avatarSeed]="data.KIT_PERSONAS[4].avatarSeed"
+      [name]="data.KIT_PERSONAS[4].name"
+      [size]="64"
+      testId="kit-panel-avatar"
+    />
+    <div>
+      <p class="font-semibold text-navy-900">{{ data.KIT_PERSONAS[4].name }}, 31 anos</p>
+      <p class="text-small text-muted">Analista de compras, mora em Curitiba.</p>
+    </div>
+  </div>
+  <p class="mt-5 text-ink">
+    Compara preço em três lojas antes de decidir e lê os comentários de outros clientes.
+  </p>
+  <div class="mt-6">
+    <button
+      type="button"
+      synButton
+      variant="secondary"
+      data-testid="kit-panel-open-modal"
+      (pressed)="modalOpen.set(true)"
+    >
+      Abrir modal por cima
+    </button>
+  </div>
+</syn-side-panel>

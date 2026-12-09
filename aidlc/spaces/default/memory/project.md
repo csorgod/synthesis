@@ -103,8 +103,6 @@
 - ALWAYS usar os preços, planos, cotas e pacotes de créditos da apresentação financeira, resumidos em `knowledge/aidlc-shared/creditos-e-planos.md` (affirmed 2026-12-07)
 - ALWAYS fazer a interface e os textos parecerem um SaaS comercial de verdade, à altura dos produtos que se contratam no mercado, e não uma versão genérica feita por IA (affirmed 2026-12-07)
 
-- ALWAYS empacotar fontes e ícones dentro da imagem, para o protótipo funcionar sem internet (affirmed 2026-12-08)
-
 - ALWAYS garantir que o protótipo roda no Safari, verificado pelo motor WebKit nos testes automáticos, sem conferência num Mac (affirmed 2026-12-08)
 
 - ALWAYS gerar uma imagem Docker portátil, sem dependência de um provedor de nuvem, para rodar em qualquer infraestrutura; a escolha do ambiente de publicação fica livre (affirmed 2026-12-08)
@@ -113,3 +111,4 @@
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- Quando uma ferramenta pedir uma versão do Node mais nova que a instalada, usar a versão estável mais recente dela que roda no Node já instalado, em vez de atualizar o Node da máquina (learned 2026-12-08) <!-- cid:261208-prototipo-synthesis:code-generation:19219db1d82bd25749e77fe90fe87bd98c3e8b3798ae5d3b980d74aaa7a114c2 -->

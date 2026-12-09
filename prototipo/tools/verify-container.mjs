@@ -1,8 +1,9 @@
-// Container de teste e ponta a ponta (passos 5 a 7 de cicd-pipeline.md).
+// Container de teste e ponta a ponta (passo 11 de cicd-pipeline.md da U2).
 // Sobe a imagem `verify` no projeto compose `synthesis-verify`, na porta 8090, roda o
 // Playwright contra o nginx de verdade e derruba tudo, com ou sem falha.
 //
-// Uso: node tools/verify-container.mjs [argumentos extras para o Playwright]
+// Uso: node tools/verify-container.mjs [arquivos de teste] [opções do Playwright]
+// Sem arquivo de teste, roda a pasta e2e/ inteira (todas as unidades).
 import { spawn, spawnSync } from 'node:child_process';
 import { createConnection, createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
@@ -13,7 +14,17 @@ const PROJECT_NAME = 'synthesis-verify';
 const PORT = 8090;
 const BASE_URL = `http://localhost:${PORT}`;
 const WAIT_LIMIT_MS = 30_000;
-const SPEC = 'e2e/u1-fatia-minima.spec.ts';
+const DEFAULT_TESTS = 'e2e/';
+
+/**
+ * Separa os caminhos de teste das opções do Playwright. Sem nenhum caminho, entra a
+ * pasta e2e/, para os testes das próximas unidades rodarem sem mudar este script.
+ */
+function playwrightArgs(args) {
+  const paths = args.filter((arg) => !arg.startsWith('-'));
+  const options = args.filter((arg) => arg.startsWith('-'));
+  return [...(paths.length > 0 ? paths : [DEFAULT_TESTS]), ...options];
+}
 
 const composeEnv = {
   ...process.env,
@@ -112,7 +123,7 @@ let playwrightProcess = null;
 function runPlaywright(extraArgs) {
   const cli = join(PROJECT_ROOT, 'node_modules', '@playwright', 'test', 'cli.js');
   return new Promise((resolvePromise) => {
-    playwrightProcess = spawn(process.execPath, [cli, 'test', SPEC, ...extraArgs], {
+    playwrightProcess = spawn(process.execPath, [cli, 'test', ...playwrightArgs(extraArgs)], {
       cwd: PROJECT_ROOT,
       stdio: 'inherit',
       env: { ...process.env, SYNTHESIS_BASE_URL: BASE_URL },

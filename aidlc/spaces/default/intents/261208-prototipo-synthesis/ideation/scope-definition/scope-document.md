@@ -27,7 +27,7 @@ Todo o conteúdo desse roteiro (conceitos com imagens, análise de mercado, pers
 | "Com quem você quer entrar?" | Três pessoas fictícias da mesma agência, uma por cliente (cosméticos, academia, fintech); mesmos dados, muda a tela inicial, o cliente selecionado e o caminho sugerido |
 | Três cenários | Cosméticos com conteúdo escrito à mão; academia e fintech funcionando de ponta a ponta, com mais conteúdo gerado por frases-modelo |
 | Compartilhar o relatório | "Exportar PDF" (salvar como PDF do navegador), "Copiar link" (versão somente leitura com a marca da agência, no mesmo navegador) e "Enviar por e-mail" (modal com destinatários e mensagem, confirmação simulada) |
-| Restrições do constraint-register.md | Todas valem: stack, textos, preços, navegadores (Chrome, Firefox, Safari), funcionamento sem internet, só dados fictícios |
+| Restrições do constraint-register.md | Todas valem: stack, textos, preços, navegadores (Chrome, Firefox, Safari), só dados fictícios |
 
 ## Fora
 

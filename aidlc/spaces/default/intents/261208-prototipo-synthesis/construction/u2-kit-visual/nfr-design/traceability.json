@@ -1,0 +1,164 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-kit-visual",
+  "upstream_ids": [
+    "NFR8.1",
+    "NFR8.6",
+    "NFR8.7",
+    "NFR8.8",
+    "NFR8.9",
+    "NFR8.10",
+    "NFR8.11",
+    "NFR10.2",
+    "NFR8.12",
+    "NFR8.5",
+    "NFR1.2",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR2.8",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR6.2",
+    "NFR7.2",
+    "NFR11.2",
+    "NFR12.2",
+    "NFR13.2",
+    "NFR14.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "security-design.md: herdado da U1 sem mudança; Dockerfile de dois estágios leva só o build para o nginx (seção Imagem)"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "security-design.md: herdado da U1 sem mudança; o kit não lê parâmetros de endereço"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "security-design.md, seção Rede: recursos dentro do pacote e watchPage da U1 em /kit"
+    },
+    {
+      "id": "NFR8.7",
+      "status": "OK",
+      "target": "security-design.md, seção Texto de entrada: interpolação, unsafeHtmlRules do ESLint, check-texts.mjs em src/, teste de unidade com <b>teste</b>"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "security-design.md, seção Atributos: SVG só com números e tokens, mapas fechados de classes, padrões de atributo de check-texts.mjs só em shared/ui, fixtures em barreiras.test.mjs, teste do avatar com \"><script>"
+    },
+    {
+      "id": "NFR8.9",
+      "status": "OK",
+      "target": "security-design.md, seção Dependências: CDK só a11y e overlay; tools/audit-prod.mjs com classifyAudit pelo JSON (vulnerabilidade, sem conexão, outro erro) e audit-prod.test.mjs com quatro casos"
+    },
+    {
+      "id": "NFR8.10",
+      "status": "OK",
+      "target": "security-design.md, seção Imagem: @axe-core/playwright em devDependencies, segunda lista TEST_TOOL_PATTERNS em check-portability.mjs aplicada a dist/ e à imagem, com teste de test:tools"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "security-design.md, seção Imagem: TEST_TOOL_PATTERNS só em dist/ e na imagem, imagem sem node_modules nem package.json; logical-components.md, passo 10"
+    },
+    {
+      "id": "NFR8.11",
+      "status": "OK",
+      "target": "security-design.md, seção Página /kit: loadComponent, kit.data.ts, nenhum serviço de core/ injetado, teste compara synthesis:v2 antes e depois"
+    },
+    {
+      "id": "NFR8.12",
+      "status": "OK",
+      "target": "security-design.md, seção Rede: lucide-angular e fontes no pacote, watchPage falha com outra origem"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "logical-components.md: e2e/u2-kit-visual.spec.ts nos três motores pelo passo 11 do comando de verificação"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: caso Carga sob demanda de e2e/u2-kit-visual.spec.ts (.js novo ao navegar para /kit) e rota /kit com loadComponent"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "logical-components.md: orçamento de 400 kB e 450 kB do angular.json no passo 9, build falha acima de 450 kB"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: caso Durações do e2e (150 a 300 ms) e testes de unidade de syn-count-up (600 ms) e syn-persona-scene (1,5 s) com relógio simulado"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: caso Durações com movimento reduzido e testes de unidade de syn-count-up e syn-persona-scene"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: caso Texto cortado em 1280×800 e 1920×1080 de e2e/u2-kit-visual.spec.ts"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: caso Menu recolhido (72 px em 1279 px, 248 px em 1280 px)"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "security-design.md, Acessibilidade como barreira comum: expectAccessible restaura a emulação no finally e roda depois das medidas de tempo; logical-components.md, caso Acessibilidade"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "logical-components.md: inventário (FocusTrap, FocusMonitor, ListKeyManager) e caso Teclado de e2e/u2-kit-visual.spec.ts"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "logical-components.md, Conteúdo dos testes da U2: testes de unidade de syn-indicator-bar (número escrito) e syn-confidence-badge (texto do nível)"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "logical-components.md: kit.data.ts e templates de /kit lidos por check:texts no passo 6"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "logical-components.md: caso Estado e rede (watchPage falha com erro no console) e domínio de falha de entrada inválida com console.error"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "security-design.md, seção Isolamento do kit: no-restricted-imports por regex com lookahead para format, errors/ e seeded-random, provado em barreiras.test.mjs com importações liberadas e barradas"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "logical-components.md, Ordem do comando de verificação e Mudanças nos arquivos da U1: test:unit, check:tokens, audit:prod, e2e:container com a pasta e2e/ em verify-container.mjs, README atualizado"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "logical-components.md: tokens do tema como única fonte de cor e tempo, check:tokens no passo 7"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "logical-components.md, domínios de falha: console.error em entrada inválida; nenhum erro engolido"
+    }
+  ]
+}

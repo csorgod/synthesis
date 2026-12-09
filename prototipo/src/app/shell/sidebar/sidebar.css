@@ -56,5 +56,33 @@
 }
 
 .nav-item.is-disabled .nav-icon {
-  color: #b4b7c0;
+  color: var(--color-faint);
+}
+
+/* Menu aberto (248 px) ou recolhido (72 px). A largura não é animada (F8, passo 4). */
+:host {
+  display: block;
+  width: 248px;
+}
+
+:host(.is-collapsed) {
+  width: 72px;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+/* Rótulos e rodapé somem e aparecem só por opacidade, em 150 ms (BR1.4). */
+.nav-label,
+.nav-fade {
+  transition: opacity 150ms var(--ease-out);
+}
+
+/* Recolhido, o rótulo sai do fluxo (o item fica só com o ícone) e continua no leitor de tela. */
+:host(.is-collapsed) .nav-label {
+  position: absolute;
+  left: 42px;
+  opacity: 0;
+  pointer-events: none;
 }

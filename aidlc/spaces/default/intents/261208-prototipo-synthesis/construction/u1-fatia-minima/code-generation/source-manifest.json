@@ -1,0 +1,299 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-fatia-minima",
+  "version": 1,
+  "writes": [
+
+    {
+      "path": "prototipo/.dockerignore"
+    },
+    {
+      "path": "prototipo/.editorconfig"
+    },
+    {
+      "path": "prototipo/.gitignore"
+    },
+    {
+      "path": "prototipo/.postcssrc.json"
+    },
+    {
+      "path": "prototipo/.prettierignore"
+    },
+    {
+      "path": "prototipo/.prettierrc"
+    },
+    {
+      "path": "prototipo/.vscode/extensions.json"
+    },
+    {
+      "path": "prototipo/.vscode/launch.json"
+    },
+    {
+      "path": "prototipo/.vscode/mcp.json"
+    },
+    {
+      "path": "prototipo/.vscode/tasks.json"
+    },
+    {
+      "path": "prototipo/Dockerfile"
+    },
+    {
+      "path": "prototipo/README.md"
+    },
+    {
+      "path": "prototipo/angular.json"
+    },
+    {
+      "path": "prototipo/compose.yaml"
+    },
+    {
+      "path": "prototipo/e2e/helpers.ts"
+    },
+    {
+      "path": "prototipo/e2e/u1-fatia-minima.spec.ts"
+    },
+    {
+      "path": "prototipo/eslint.config.js"
+    },
+    {
+      "path": "prototipo/nginx.conf"
+    },
+    {
+      "path": "prototipo/package-lock.json"
+    },
+    {
+      "path": "prototipo/package.json"
+    },
+    {
+      "path": "prototipo/playwright.config.ts"
+    },
+    {
+      "path": "prototipo/public/favicon.svg"
+    },
+    {
+      "path": "prototipo/public/fonts/LEIA.txt"
+    },
+    {
+      "path": "prototipo/public/fonts/OFL-Inter.txt"
+    },
+    {
+      "path": "prototipo/public/fonts/OFL-Sora.txt"
+    },
+    {
+      "path": "prototipo/public/fonts/inter-latin-400-normal.woff2"
+    },
+    {
+      "path": "prototipo/public/fonts/inter-latin-500-normal.woff2"
+    },
+    {
+      "path": "prototipo/public/fonts/inter-latin-600-normal.woff2"
+    },
+    {
+      "path": "prototipo/public/fonts/sora-latin-600-normal.woff2"
+    },
+    {
+      "path": "prototipo/src/app/app.config.ts"
+    },
+    {
+      "path": "prototipo/src/app/app.routes.ts"
+    },
+    {
+      "path": "prototipo/src/app/app.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/credits/balance-loader.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/credits/credits.api.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/credits/credits.mock.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/credits/credits.mock.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/dates.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/demo-store.api.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/demo-store.service.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/demo-store.service.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/failure-flags.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/failure-flags.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/latency.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/seeded-random.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/demo-store/storage-adapter.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/errors/service-error.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/format.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/providers.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/session/fixed-session.ts"
+    },
+    {
+      "path": "prototipo/src/app/core/session/session-context.ts"
+    },
+    {
+      "path": "prototipo/src/app/demo-data/acesso.data.ts"
+    },
+    {
+      "path": "prototipo/src/app/demo-data/creditos.data.ts"
+    },
+    {
+      "path": "prototipo/src/app/pages/home/home-page.html"
+    },
+    {
+      "path": "prototipo/src/app/pages/home/home-page.ts"
+    },
+    {
+      "path": "prototipo/src/app/pages/not-found/not-found-page.html"
+    },
+    {
+      "path": "prototipo/src/app/pages/not-found/not-found-page.ts"
+    },
+    {
+      "path": "prototipo/src/app/pages/studies/studies-page.html"
+    },
+    {
+      "path": "prototipo/src/app/pages/studies/studies-page.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/app-shell/app-shell.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/app-shell/app-shell.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/credit-balance/credit-balance.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/credit-balance/credit-balance.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/credit-balance/credit-balance.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/restore-dialog/restore-dialog.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/restore-dialog/restore-dialog.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/restore-dialog/restore-dialog.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/sidebar/nav-items.data.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/sidebar/sidebar.css"
+    },
+    {
+      "path": "prototipo/src/app/shell/sidebar/sidebar.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/sidebar/sidebar.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/sidebar/sidebar.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/storage-alert/storage-alert.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/storage-alert/storage-alert.spec.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/storage-alert/storage-alert.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/toast/toast.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/toast/toast.service.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/toast/toast.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/topbar/topbar.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/topbar/topbar.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/user-menu/pixel-avatar.ts"
+    },
+    {
+      "path": "prototipo/src/app/shell/user-menu/user-menu.html"
+    },
+    {
+      "path": "prototipo/src/app/shell/user-menu/user-menu.ts"
+    },
+    {
+      "path": "prototipo/src/index.html"
+    },
+    {
+      "path": "prototipo/src/main.ts"
+    },
+    {
+      "path": "prototipo/src/styles.css"
+    },
+    {
+      "path": "prototipo/tools/build-image.mjs"
+    },
+    {
+      "path": "prototipo/tools/check-portability.mjs"
+    },
+    {
+      "path": "prototipo/tools/check-texts.mjs"
+    },
+    {
+      "path": "prototipo/tools/fixtures/html-inseguro.ts"
+    },
+    {
+      "path": "prototipo/tools/fixtures/nuvem.txt"
+    },
+    {
+      "path": "prototipo/tools/fixtures/textos-proibidos.html"
+    },
+    {
+      "path": "prototipo/tools/termos-proibidos.json"
+    },
+    {
+      "path": "prototipo/tools/tests/barreiras.test.mjs"
+    },
+    {
+      "path": "prototipo/tools/verify-container.mjs"
+    },
+    {
+      "path": "prototipo/tsconfig.app.json"
+    },
+    {
+      "path": "prototipo/tsconfig.json"
+    },
+    {
+      "path": "prototipo/tsconfig.spec.json"
+    }
+  ]
+}

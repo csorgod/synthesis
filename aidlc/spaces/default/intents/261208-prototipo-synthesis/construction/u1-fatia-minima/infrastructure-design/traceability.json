@@ -1,0 +1,28 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-fatia-minima",
+  "upstream_ids": ["NFR2.1", "NFR2.2", "NFR2.3", "NFR2.4", "NFR4.1", "NFR9.1", "NFR9.2", "NFR5.1", "NFR6.1", "NFR7.1", "NFR13.1", "NFR14.1", "NFR8.1", "NFR8.2", "NFR8.6", "NFR8.3", "NFR8.4", "NFR8.5", "AC21.1.1", "AC21.1.2", "AC22.2.1"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "OK", "target": "nginx.conf com expires 1y nos arquivos com hash e expires -1 no index.html; passo 6 do comando de verificação" },
+    { "id": "NFR2.2", "status": "N/A", "target": "transição feita no navegador por CSS; não precisa de infraestrutura" },
+    { "id": "NFR2.3", "status": "N/A", "target": "latência simulada roda no navegador; não precisa de infraestrutura" },
+    { "id": "NFR2.4", "status": "N/A", "target": "comportamento do navegador; não precisa de infraestrutura" },
+    { "id": "NFR4.1", "status": "N/A", "target": "layout da tela; não precisa de infraestrutura" },
+    { "id": "NFR9.1", "status": "N/A", "target": "dados no localStorage do navegador; nenhum armazenamento no servidor" },
+    { "id": "NFR9.2", "status": "N/A", "target": "tratado pelo DemoStore no navegador; nenhum armazenamento no servidor" },
+    { "id": "NFR5.1", "status": "N/A", "target": "acessibilidade da tela; não precisa de infraestrutura" },
+    { "id": "NFR6.1", "status": "OK", "target": "passo 3 do comando de verificação (cicd-pipeline.md)" },
+    { "id": "NFR7.1", "status": "OK", "target": "passo 6 do comando de verificação com o container de teste na porta 8090" },
+    { "id": "NFR13.1", "status": "N/A", "target": "identidade visual da tela; não precisa de infraestrutura" },
+    { "id": "NFR14.1", "status": "OK", "target": "monitoring-design.md: sem telemetria, logs do nginx em docker compose logs, relatório do Playwright" },
+    { "id": "NFR8.1", "status": "OK", "target": "Dockerfile de dois estágios e .dockerignore; esteira sem segredos" },
+    { "id": "NFR8.2", "status": "OK", "target": "passos 1 a 3 do comando de verificação" },
+    { "id": "NFR8.6", "status": "N/A", "target": "validação feita no navegador pelo DemoStore" },
+    { "id": "NFR8.3", "status": "N/A", "target": "conteúdo das telas; não precisa de infraestrutura" },
+    { "id": "NFR8.4", "status": "OK", "target": "nginx.conf copiado para conf.d/default.conf: cabeçalhos no bloco server com always e server_tokens off" },
+    { "id": "NFR8.5", "status": "OK", "target": "container sem saída para outros serviços; checagem no passo 6" },
+    { "id": "AC21.1.1", "status": "OK", "target": "compose.yaml com porta 8080 por padrão; primeira subida com docker compose up; passo 6 contra o mesmo compose" },
+    { "id": "AC21.1.2", "status": "OK", "target": "nginx.conf com try_files para o index.html; /estudos aberto direto no passo 6" },
+    { "id": "AC22.2.1", "status": "OK", "target": "passo 4 do comando de verificação: checagem de referências a provedor de nuvem" }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-fatia-minima",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.3.1",
+    "AC1.3.2",
+    "AC1.3.3",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.4.1",
+    "AC2.4.2",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC17.1.1",
+    "AC17.1.2",
+    "AC17.1.3",
+    "AC17.1.4",
+    "AC21.1.1",
+    "AC21.1.2",
+    "AC21.2.1",
+    "AC22.1.1",
+    "AC22.2.1",
+    "AC22.3.1",
+    "AC22.3.2",
+    "AC22.8.1",
+    "AC22.8.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR4.1",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR7.1",
+    "NFR13.1",
+    "NFR14.1",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR8.5",
+    "NFR8.6"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "prototipo/src/app/shell/sidebar/nav-items.data.ts"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "prototipo/src/app/shell/topbar/topbar.html"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "prototipo/src/styles.css"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "N/A",
+      "target": "US1.3 é da U4 ('Trocar de pessoa', 'Sair', troca de workspace). A U1 entrega só 'Restaurar demonstração' em prototipo/src/app/shell/user-menu/user-menu.html"
+    },
+    {
+      "id": "AC1.3.2",
+      "status": "OK",
+      "target": "prototipo/src/app/shell/restore-dialog/restore-dialog.html"
+    },
+    {
+      "id": "AC1.3.3",
+      "status": "N/A",
+      "target": "Criar estudo chega na U9. A base já existe: restoreDemo em prototipo/src/app/core/demo-store/demo-store.service.ts recarrega a semente e app-shell.ts recarrega a rota; testado em demo-store.service.spec.ts"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/demo-store.service.ts"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/demo-store.service.ts"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "N/A",
+      "target": "Personas chegam na U7; a U1 entrega o gerador de datas relativas em prototipo/src/app/core/dates.ts"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "N/A",
+      "target": "Tendências chegam na U8; a U1 entrega prototipo/src/app/core/dates.ts"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "N/A",
+      "target": "Estudos chegam na U9; a U1 entrega o gerador determinístico em prototipo/src/app/core/demo-store/seeded-random.ts"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "N/A",
+      "target": "Estudos e relatórios chegam na U9 e U10"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "N/A",
+      "target": "US4.1 é da U9. A U1 entrega o Início com o cartão de créditos do mês em prototipo/src/app/pages/home/home-page.html; estudos, tendências, sugestões e 'Novo estudo' chegam na U9"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "N/A",
+      "target": "'Novo estudo' e o passo 1 chegam na U9"
+    },
+    {
+      "id": "AC17.1.1",
+      "status": "OK",
+      "target": "prototipo/src/app/demo-data/creditos.data.ts"
+    },
+    {
+      "id": "AC17.1.2",
+      "status": "N/A",
+      "target": "Extrato e débito de créditos chegam na U3; 'Ver extrato' fica inativo na U1"
+    },
+    {
+      "id": "AC17.1.3",
+      "status": "N/A",
+      "target": "Consumo e extrato chegam na U3"
+    },
+    {
+      "id": "AC17.1.4",
+      "status": "N/A",
+      "target": "Consumo, extrato e revisão do estudo chegam na U3 e U9"
+    },
+    {
+      "id": "AC21.1.1",
+      "status": "OK",
+      "target": "prototipo/compose.yaml"
+    },
+    {
+      "id": "AC21.1.2",
+      "status": "OK",
+      "target": "prototipo/nginx.conf"
+    },
+    {
+      "id": "AC21.2.1",
+      "status": "N/A",
+      "target": "US21.2 é da U12. A U1 já entrega prototipo/README.md com como subir, o endereço, como restaurar e o roteiro curto da fatia; o roteiro principal completo entra na U12"
+    },
+    {
+      "id": "AC22.1.1",
+      "status": "N/A",
+      "target": "O roteiro principal é da U12. A U1 já roda os testes de ponta a ponta nos três motores (prototipo/playwright.config.ts: chromium, firefox, webkit), 30 de 30 passando"
+    },
+    {
+      "id": "AC22.2.1",
+      "status": "OK",
+      "target": "prototipo/tools/check-portability.mjs"
+    },
+    {
+      "id": "AC22.3.1",
+      "status": "OK",
+      "target": "prototipo/tools/check-texts.mjs"
+    },
+    {
+      "id": "AC22.3.2",
+      "status": "OK",
+      "target": "prototipo/src/index.html"
+    },
+    {
+      "id": "AC22.8.1",
+      "status": "N/A",
+      "target": "Envio de arquivo grande chega na U9 (conferido lá, conforme o mapa de histórias)"
+    },
+    {
+      "id": "AC22.8.2",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/demo-store.service.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "prototipo/src/app/app.routes.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "prototipo/src/styles.css"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/latency.ts"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "prototipo/e2e/u1-fatia-minima.spec.ts"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "prototipo/src/app/shell/app-shell/app-shell.html"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/demo-store.service.spec.ts"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/demo-store.service.ts"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "prototipo/src/styles.css"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "prototipo/tools/check-texts.mjs"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "prototipo/e2e/helpers.ts"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "prototipo/src/styles.css"
+    },
+    {
+      "id": "NFR14.1",
+      "status": "OK",
+      "target": "prototipo/src/app/core/errors/service-error.ts"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "prototipo/.dockerignore"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "prototipo/eslint.config.js"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "prototipo/src/app/shell/topbar/topbar.html"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "prototipo/nginx.conf"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "prototipo/e2e/helpers.ts"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "prototipo/src/app/core/demo-store/failure-flags.ts"
+    }
+  ]
+}

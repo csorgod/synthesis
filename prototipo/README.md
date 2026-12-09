@@ -83,18 +83,37 @@ exemplo http://localhost:8080/?falha=creditos.
    a tela abre normalmente.
 5. Abra o menu do usuário e use **Restaurar demonstração**.
 
+## Kit visual
+
+Abra **http://localhost:8080/kit** para ver todas as peças da interface (botões,
+cartões, etiquetas, campos, janelas, avisos, estados, passos, avatares, indicadores,
+gráficos e a cena das personas conversando) em todas as variações. A página não
+aparece no menu lateral, não grava nada no `localStorage` e serve para conferir o
+visual e o teclado antes das telas de verdade.
+
 ## Desenvolvimento
 
-| Comando                             | O que faz                                                      |
-| ----------------------------------- | -------------------------------------------------------------- |
-| `npm start`                         | servidor de desenvolvimento em http://localhost:4200           |
-| `npm run lint`                      | ESLint com as regras do Angular                                |
-| `npm run test:u1`                   | testes dos serviços e das telas (Vitest), com cobertura        |
-| `npm run check:texts`               | verificação dos textos da interface                            |
-| `npm --prefix prototipo run verify` | comando de verificação completo, rodado da raiz do repositório |
+| Comando                             | O que faz                                                            |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| `npm start`                         | servidor de desenvolvimento em http://localhost:4200                 |
+| `npm run lint`                      | ESLint com as regras do Angular e as barreiras entre camadas         |
+| `npm run format:check`              | confere a formatação do Prettier                                     |
+| `npm run test:unit`                 | testes dos serviços, das peças e das telas (Vitest)                  |
+| `npm run test:tools`                | testes das ferramentas de verificação                                |
+| `npm run check:texts`               | verificação dos textos da interface                                  |
+| `npm run check:tokens`              | procura cores escritas à mão fora dos tokens do tema                 |
+| `npm run audit:prod`                | vulnerabilidades altas ou críticas nas dependências de produção      |
+| `npm run build:image`               | build da imagem `synthesis-prototipo:verify`                         |
+| `npm run check:portability`         | conferência de portabilidade da imagem                               |
+| `npm run e2e:container`             | testes de ponta a ponta nos três motores contra o container de teste |
+| `npm --prefix prototipo run verify` | comando de verificação completo, rodado da raiz do repositório       |
 
 O comando de verificação roda, em sequência e parando na primeira falha: instalação
 dos navegadores do Playwright, lint, formatação, testes, testes das ferramentas,
-verificação dos textos, build da imagem `synthesis-prototipo:verify`, conferência de
-portabilidade e os testes de ponta a ponta nos três motores contra um container de
-teste na porta 8090 (projeto `synthesis-verify`), que é derrubado no fim.
+verificação dos textos, verificação das cores, auditoria das dependências de produção,
+build da imagem `synthesis-prototipo:verify`, conferência de portabilidade e os testes
+de ponta a ponta nos três motores contra um container de teste na porta 8090 (projeto
+`synthesis-verify`), que é derrubado no fim.
+
+Sem internet, `audit:prod` não consegue consultar as vulnerabilidades: ele mostra um
+aviso e deixa a verificação seguir. Rode de novo com internet antes de publicar.

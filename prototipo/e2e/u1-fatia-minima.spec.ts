@@ -175,7 +175,7 @@ test.describe('U1, fatia mínima', () => {
 
     await page.goto('/qualquer-coisa');
     await expect(page.getByTestId('not-found-title')).toHaveText('Página não encontrada');
-    await page.getByTestId('not-found-home').click();
+    await page.getByTestId('not-found-action').click();
     await expect(page.getByTestId('home-greeting')).toHaveText('Olá, Marina');
   });
 
@@ -185,16 +185,18 @@ test.describe('U1, fatia mínima', () => {
     await expect(page.getByTestId('home-credits-error')).toContainText(
       'Não conseguimos carregar seu saldo.',
     );
-    await expect(page.getByTestId('home-credits-retry')).toHaveText('Tentar de novo');
-    await expect(page.getByTestId('credit-balance-retry')).toHaveText('Tentar de novo');
+    await expect(page.getByTestId('home-credits-error-action')).toHaveText('Tentar de novo');
+    await expect(page.getByTestId('credit-balance-error-action')).toHaveText('Tentar de novo');
   });
 
   test('clique em Estudos com o saldo ainda carregando', async ({ page }) => {
-    await page.clock.install();
+    // O relógio fica parado desde antes da navegação: com ele correndo até o menu
+    // aparecer, a latência simulada (300 a 800 ms) às vezes terminava antes da pausa.
+    const start = new Date('2026-12-08T12:00:00-03:00');
+    await page.clock.install({ time: start });
+    await page.clock.pauseAt(new Date(start.getTime() + 20));
     await page.goto('/');
     await expect(page.getByTestId('sidebar')).toBeVisible();
-    const now = await page.evaluate(() => Date.now());
-    await page.clock.pauseAt(now + 20);
 
     await expect(page.getByTestId('credit-balance')).toHaveAttribute('data-state', 'loading');
     await page.getByTestId('sidebar-item-estudos').click();

@@ -97,4 +97,71 @@ describe('syn-sidebar', () => {
     expect(studies.getAttribute('aria-current')).toBe('page');
     expect(item(fixture, 'inicio').classList.contains('is-active')).toBe(false);
   });
+
+  describe('modo recolhido (F8, BR9.1)', () => {
+    // O jsdom não tem matchMedia: cada teste simula a largura da janela.
+    function stubWindowWidth(width: number): void {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: (query: string) => {
+          const minWidth = Number(/min-width:\s*(\d+)px/.exec(query)?.[1] ?? 0);
+          return {
+            matches: width >= minWidth,
+            media: query,
+            addEventListener: () => undefined,
+            removeEventListener: () => undefined,
+          };
+        },
+      });
+    }
+
+    afterEach(() => {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+    });
+
+    function nav(fixture: ComponentFixture<Sidebar>): HTMLElement {
+      return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+        '[data-testid="sidebar"]',
+      )!;
+    }
+
+    it('fica recolhido abaixo de 1280 px, com a inicial da agência no rodapé', async () => {
+      stubWindowWidth(1279);
+      const { fixture } = await setup();
+
+      expect(nav(fixture).getAttribute('data-state')).toBe('collapsed');
+      expect((fixture.nativeElement as HTMLElement).classList.contains('is-collapsed')).toBe(true);
+      expect(
+        (fixture.nativeElement as HTMLElement)
+          .querySelector('[data-testid="sidebar-workspace-initial"]')
+          ?.textContent?.trim(),
+      ).toBe('F');
+    });
+
+    it('fica aberto a partir de 1280 px, sem aria-label nos itens', async () => {
+      stubWindowWidth(1280);
+      const { fixture } = await setup();
+
+      expect(nav(fixture).getAttribute('data-state')).toBe('expanded');
+      expect((fixture.nativeElement as HTMLElement).classList.contains('is-collapsed')).toBe(false);
+      expect(item(fixture, 'estudos').getAttribute('aria-label')).toBeNull();
+    });
+
+    it('leva o rótulo para o aria-label e para a dica quando recolhido', async () => {
+      stubWindowWidth(1024);
+      const { fixture } = await setup();
+
+      expect(item(fixture, 'estudos').getAttribute('aria-label')).toBe('Estudos');
+      expect(item(fixture, 'clientes').getAttribute('aria-label')).toBe('Clientes');
+      const tipId = item(fixture, 'clientes').getAttribute('aria-describedby');
+      const tip = (fixture.nativeElement as HTMLElement).querySelector(`#${tipId}`);
+      expect(tip?.textContent?.trim()).toBe('Clientes: em breve');
+      expect(
+        (fixture.nativeElement as HTMLElement)
+          .querySelector('[data-testid="sidebar-tip-estudos"]')
+          ?.textContent?.trim(),
+      ).toBe('Estudos');
+    });
+  });
 });

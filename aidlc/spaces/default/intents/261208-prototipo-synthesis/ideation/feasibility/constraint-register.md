@@ -11,7 +11,6 @@ Origem de cada restrição: a declaração da intenção (`ideation/intent-captu
 | C-T3 | Sem chamadas reais de IA, integrações reais, pesquisa real na internet ou cobrança real | project.md, Scope Overrides |
 | C-T4 | Empacotamento em Docker de dois estágios (Node para o build, nginx servindo os arquivos, rotas redirecionadas ao `index.html`) | project.md, Deployment |
 | C-T5 | Funciona em Chrome, Firefox e Safari atualizados, no computador; layout responsivo, mas verificado só no computador | Q3; intent-statement.md, escopo |
-| C-T6 | Funciona sem internet: fontes e ícones dentro da imagem | Q4 |
 | C-T7 | Limite de cerca de 5 MB do `localStorage`: arquivos enviados não são guardados inteiros | Avaliação de viabilidade |
 | C-T8 | Ambiente de desenvolvimento: Windows, Node 22.15.0, npm 10.9.2, Docker Desktop 29.10.1 | Verificado em 08/12/2026 |
 

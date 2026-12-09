@@ -5,7 +5,7 @@
   >Pular para o conteúdo</a
 >
 
-<div class="grid min-h-screen grid-cols-[248px_minmax(0,1fr)] grid-rows-[64px_1fr] bg-canvas">
+<div class="grid min-h-screen grid-cols-[auto_minmax(0,1fr)] grid-rows-[64px_1fr] bg-canvas">
   <syn-topbar class="sticky top-0 z-30 col-span-2" (restoreRequested)="openRestore($event)" />
 
   <syn-sidebar
@@ -38,5 +38,14 @@
   </main>
 </div>
 
-<syn-restore-dialog [open]="restoreOpen()" (closed)="closeRestore()" (restored)="reloadRoute()" />
+<!-- A janela (e a camada de sobreposição do CDK) só baixa no primeiro pedido de restauração,
+     para o kit não pesar na abertura (BR1.4, NFR2.6). -->
+@defer (when restoreOpen()) {
+  <syn-restore-dialog
+    [open]="restoreOpen()"
+    [returnFocus]="restoreOrigin()"
+    (closed)="closeRestore()"
+    (restored)="reloadRoute()"
+  />
+}
 <syn-toast />

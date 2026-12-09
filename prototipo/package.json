@@ -9,13 +9,15 @@
     "test": "ng test",
     "lint": "ng lint",
     "format:check": "prettier --check .",
-    "test:u1": "ng test --watch=false --include=\"src/app/core/**/*.spec.ts\" --include=\"src/app/shell/**/*.spec.ts\" --include=\"src/app/pages/**/*.spec.ts\"",
+    "test:unit": "ng test --watch=false",
     "test:tools": "node --test \"tools/tests/*.test.mjs\"",
     "check:texts": "node tools/check-texts.mjs",
+    "check:tokens": "node tools/check-tokens.mjs",
+    "audit:prod": "node tools/audit-prod.mjs",
     "build:image": "node tools/build-image.mjs",
     "check:portability": "node tools/check-portability.mjs --image synthesis-prototipo:verify",
-    "e2e:u1": "node tools/verify-container.mjs",
-    "verify": "npx playwright install chromium firefox webkit && npm run lint && npm run format:check && npm run test:u1 && npm run test:tools && npm run check:texts && npm run build:image && npm run check:portability && npm run e2e:u1"
+    "e2e:container": "node tools/verify-container.mjs",
+    "verify": "npx playwright install chromium firefox webkit && npm run lint && npm run format:check && npm run test:unit && npm run test:tools && npm run check:texts && npm run check:tokens && npm run audit:prod && npm run build:image && npm run check:portability && npm run e2e:container"
   },
   "private": true,
   "engines": {
@@ -23,6 +25,7 @@
   },
   "packageManager": "npm@10.9.2",
   "dependencies": {
+    "@angular/cdk": "~21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
@@ -37,6 +40,7 @@
     "@angular/build": "^21.2.10",
     "@angular/cli": "^21.2.10",
     "@angular/compiler-cli": "^21.2.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "~1.65.0",
     "@tailwindcss/postcss": "~4.3.0",

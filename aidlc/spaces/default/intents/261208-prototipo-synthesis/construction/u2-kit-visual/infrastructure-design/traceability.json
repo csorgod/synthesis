@@ -1,0 +1,158 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-kit-visual",
+  "upstream_ids": [
+    "NFR8.7",
+    "NFR8.12",
+    "NFR8.1",
+    "NFR8.6",
+    "NFR8.8",
+    "NFR8.9",
+    "NFR8.10",
+    "NFR8.11",
+    "NFR11.2",
+    "NFR10.2",
+    "NFR5.2",
+    "NFR2.7",
+    "NFR2.8",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR13.2",
+    "NFR14.2",
+    "NFR2.5",
+    "NFR6.2",
+    "NFR4.3",
+    "NFR7.2",
+    "NFR12.2",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR4.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR8.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passos 2, 5 e 6 (unsafeHtmlRules, barreiras, check-texts)"
+    },
+    {
+      "id": "NFR8.12",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, watchPage contra requisição externa"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md, Segredos: nenhum; imagem de dois estágios da U1 sem mudança"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "N/A",
+      "target": "o kit não lê parâmetros de endereço; a conferência de ?falha da U1 segue no passo 11 sem mudança de infraestrutura"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 6 com os padrões de atributo de shared/ui e passo 5 com os fixtures"
+    },
+    {
+      "id": "NFR8.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 8 audit:prod e passo 5 com classifyAudit"
+    },
+    {
+      "id": "NFR8.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 10 com TEST_TOOL_PATTERNS em dist/ e na imagem"
+    },
+    {
+      "id": "NFR8.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, caso Estado e rede de e2e/u2-kit-visual.spec.ts"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 2 com o bloco no-restricted-imports do kit e passo 5 com a prova"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 10, sem axe-core e sem node_modules nem package.json na pasta servida"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, expectAccessible em /kit e no Início"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11 (durações) e passo 4 (count-up e cena com relógio simulado)"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11 com movimento reduzido e passo 4"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, caso Teclado"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 4, testes do indicador e do selo"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 7 check:tokens e passo 5 com o teste de check-tokens.mjs"
+    },
+    {
+      "id": "NFR14.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 4 (console.error do botão) e passo 11 (erro no console falha)"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, caso Carga sob demanda; conferência depois de subir abre /kit direto"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 6 lê kit.data.ts e os templates de /kit"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, caso Menu recolhido"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, erro no console bloqueia"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: tabela do comando de verificação e Mudanças nos arquivos da esteira"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11 nos três motores com workers: 1"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11 mantém o teste de tempo da primeira tela da U1"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md: passo 11, caso Texto cortado em 1280×800 e 1920×1080"
+    }
+  ]
+}

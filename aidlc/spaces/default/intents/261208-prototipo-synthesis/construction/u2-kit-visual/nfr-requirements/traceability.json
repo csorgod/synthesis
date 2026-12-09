@@ -1,0 +1,20 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u2-kit-visual",
+  "upstream_ids": ["NFR1", "NFR2", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12", "NFR13", "NFR14"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.2" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.5, NFR2.6, NFR2.7, NFR2.8" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.2, NFR4.3" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.2, NFR5.3, NFR5.4" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.2" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.2" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.7, NFR8.8, NFR8.9, NFR8.10, NFR8.11, NFR8.12" },
+    { "id": "NFR9", "status": "N/A", "target": "o kit não guarda dados no localStorage; NFR9.1 e NFR9.2 da U1 continuam valendo" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.2" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.2" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.2" },
+    { "id": "NFR13", "status": "OK", "target": "NFR13.2" },
+    { "id": "NFR14", "status": "OK", "target": "NFR14.2" }
+  ]
+}

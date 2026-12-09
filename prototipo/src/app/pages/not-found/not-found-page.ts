@@ -1,14 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { FileSearch, LucideAngularModule } from 'lucide-angular';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
-/** Endereço que não existe (F2, passo 6). */
+import { SynEmptyState } from '../../shared/ui/empty-state/empty-state';
+
+/** Endereço que não existe (F2, passo 6), com o estado vazio do kit desde a U2. */
 @Component({
   selector: 'syn-not-found-page',
-  imports: [RouterLink, LucideAngularModule],
+  imports: [SynEmptyState],
   templateUrl: './not-found-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundPage {
-  protected readonly icon = FileSearch;
+  private readonly router = inject(Router);
+
+  protected goHome(): void {
+    void this.router.navigateByUrl('/');
+  }
 }

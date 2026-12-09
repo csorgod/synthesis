@@ -475,11 +475,10 @@ Como avaliador (P5), quero que tudo funcione no Chrome, no Firefox e no Safari, 
 - Prioridade: Must Have. Requisitos: NFR1.
 - **AC22.1.1** Dado o roteiro principal, quando o teste de ponta a ponta roda nos motores do Chrome, do Firefox e do Safari (WebKit), então passa nos três.
 
-### US22.2 Usar sem internet
-Como avaliador (P5), quero que o protótipo funcione sem internet e em qualquer máquina com Docker, para apresentar em qualquer sala.
-- Prioridade: Must Have. Requisitos: NFR3, NFR10.
-- **AC22.2.1** Dado a internet desligada, quando abro a aplicação e percorro os fluxos, então tudo funciona, as fontes aparecem e a aba de rede não mostra requisição para fora de `localhost`.
-- **AC22.2.2** Dado a imagem Docker, quando a examino, então ela não depende de serviço de nenhum provedor de nuvem.
+### US22.2 Rodar em qualquer máquina com Docker
+Como avaliador (P5), quero que o protótipo rode em qualquer máquina com Docker, para apresentar em qualquer sala.
+- Prioridade: Must Have. Requisitos: NFR10.
+- **AC22.2.1** Dado a imagem Docker, quando a examino, então ela não depende de serviço de nenhum provedor de nuvem.
 
 ### US22.3 Ler textos de produto profissional
 Como avaliador (P5), quero que todo texto pareça de um SaaS comercial brasileiro, para dar credibilidade ao produto.

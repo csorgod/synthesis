@@ -82,7 +82,9 @@ describe('syn-credit-balance', () => {
     expect(query(fixture, 'credit-balance-error-message')?.textContent?.trim()).toBe(
       'Não conseguimos carregar seu saldo.',
     );
-    expect(query(fixture, 'credit-balance-retry')?.textContent?.trim()).toBe('Tentar de novo');
+    expect(query(fixture, 'credit-balance-error-action')?.textContent?.trim()).toBe(
+      'Tentar de novo',
+    );
   });
 
   it('repete o pedido ao clicar em "Tentar de novo"', async () => {
@@ -95,7 +97,7 @@ describe('syn-credit-balance', () => {
       return demoBalance();
     });
 
-    query(fixture, 'credit-balance-retry')?.click();
+    query(fixture, 'credit-balance-error-action')?.click();
     await fixture.whenStable();
 
     expect(getBalance).toHaveBeenCalledTimes(2);

@@ -36,7 +36,7 @@
 ## Deployment
 
 - Um único ambiente nesta fase: o container no Docker Desktop da sua máquina. Não há homologação nem produção. O padrão do `org.md` (publicar em homologação a cada merge e em produção com aprovação manual) não se aplica agora.
-- Imagem Docker de dois estágios: build do Angular numa imagem Node e os arquivos servidos por nginx, com as rotas redirecionadas para o `index.html` (já registrado no `project.md`). Fontes e ícones vão dentro da imagem; o protótipo funciona sem internet.
+- Imagem Docker de dois estágios: build do Angular numa imagem Node e os arquivos servidos por nginx, com as rotas redirecionadas para o `index.html` (já registrado no `project.md`).
 - A imagem é portátil: não depende de nenhum provedor de nuvem (nada de SDK, serviço ou configuração específica de AWS ou de outro provedor) e roda igual em qualquer infraestrutura que execute containers (Q7).
 - Como subir: um arquivo `docker compose` em `prototipo/` e um único comando, `docker compose up`, com a aplicação em `http://localhost:8080` (Q5). O README traz o comando, o endereço e o roteiro curto de demonstração.
 - A imagem recebe duas etiquetas: o hash curto do commit e `latest`. Assim dá para voltar para a versão anterior sem rebuild.

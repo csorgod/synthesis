@@ -12,12 +12,12 @@ import {
 import { ChevronDown, LucideAngularModule, RotateCcw } from 'lucide-angular';
 
 import { SESSION_CONTEXT } from '../../core/session/session-context';
-import { pixelAvatar } from './pixel-avatar';
+import { SynPersonaAvatar } from '../../shared/ui/avatar/persona-avatar';
 
 /** Menu do usuário: avatar, nome, cargo e "Restaurar demonstração" (F4, passo 1). */
 @Component({
   selector: 'syn-user-menu',
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, SynPersonaAvatar],
   templateUrl: './user-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -37,7 +37,8 @@ export class UserMenu {
 
   protected readonly open = signal(false);
   protected readonly session = this.sessionContext.session;
-  protected readonly pixels = computed(() => pixelAvatar(this.session()?.avatarSeed ?? 'sessao'));
+  /** O avatar sai do gerador do kit (F10, passo 5); sem sessão, o identificador fixo "sessao". */
+  protected readonly avatarSeed = computed(() => this.session()?.avatarSeed ?? 'sessao');
   protected readonly chevron = ChevronDown;
   protected readonly restoreIcon = RotateCcw;
 

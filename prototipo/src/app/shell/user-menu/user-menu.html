@@ -9,16 +9,9 @@
   data-testid="user-menu-button"
   (click)="toggle()"
 >
-  <svg
-    class="size-[30px] rounded-full"
-    viewBox="0 0 16 16"
-    shape-rendering="crispEdges"
-    aria-hidden="true"
-  >
-    @for (pixel of pixels(); track $index) {
-      <rect [attr.x]="pixel.x" [attr.y]="pixel.y" width="1" height="1" [attr.fill]="pixel.fill" />
-    }
-  </svg>
+  <span class="block overflow-hidden rounded-full" data-testid="user-menu-avatar">
+    <syn-persona-avatar decorative [avatarSeed]="avatarSeed()" [size]="32" />
+  </span>
   <lucide-icon
     [img]="chevron"
     [size]="14"

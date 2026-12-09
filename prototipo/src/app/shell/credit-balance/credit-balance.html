@@ -23,13 +23,13 @@
     (click)="toggleDetail()"
   >
     <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
-      <circle cx="18" cy="18" r="14" fill="none" stroke="#EFEEFF" stroke-width="5" />
+      <circle cx="18" cy="18" r="14" fill="none" class="stroke-indigo-50" stroke-width="5" />
       <circle
         cx="18"
         cy="18"
         r="14"
         fill="none"
-        stroke="#6056FF"
+        class="stroke-indigo-500"
         stroke-width="5"
         stroke-linecap="round"
         transform="rotate(-90 18 18)"
@@ -91,20 +91,15 @@
   }
 } @else {
   <div
-    class="syn-fade-in flex h-10 items-center gap-2 rounded-pill border border-danger-50 bg-danger-50 py-1 pr-1 pl-3 text-small text-danger-700"
-    role="alert"
+    class="flex h-10 items-center rounded-pill border border-danger-50 bg-danger-50 py-1 pr-1 pl-3 text-small"
     data-testid="credit-balance"
     data-state="error"
   >
-    <lucide-icon [img]="errorIcon" [size]="16" [strokeWidth]="2" aria-hidden="true" />
-    <span data-testid="credit-balance-error-message">Não conseguimos carregar seu saldo.</span>
-    <button
-      type="button"
-      class="syn-btn syn-btn-secondary syn-btn-sm"
-      data-testid="credit-balance-retry"
-      (click)="retry()"
-    >
-      Tentar de novo
-    </button>
+    <syn-error-state
+      layout="inline"
+      testId="credit-balance-error"
+      [error]="loadError"
+      (action)="retry()"
+    />
   </div>
 }

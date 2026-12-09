@@ -1,0 +1,29 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-fatia-minima",
+  "upstream_ids": ["NFR1.1", "NFR2.1", "NFR2.2", "NFR2.3", "NFR2.4", "NFR4.1", "NFR9.1", "NFR9.2", "NFR5.1", "NFR6.1", "NFR7.1", "NFR13.1", "NFR14.1", "NFR8.1", "NFR8.2", "NFR8.3", "NFR8.4", "NFR8.5", "NFR8.6", "NFR10.1", "NFR11.1", "NFR12.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "performance-design.md: passos acrescentados ao F10, rodados nos motores Chromium, Firefox e WebKit com workers: 1" },
+    { "id": "NFR2.1", "status": "OK", "target": "performance-design.md: orçamento de 2.800 ms, rotas sob demanda, medida em contexto novo com uma nova tentativa" },
+    { "id": "NFR2.2", "status": "OK", "target": "performance-design.md: animação CSS de 200 ms com animate.enter, medida por getAnimations, normal e com movimento reduzido" },
+    { "id": "NFR2.3", "status": "OK", "target": "performance-design.md: ponto único de atraso de 300 a 800 ms com gerador próprio, zerado nos testes dos serviços" },
+    { "id": "NFR2.4", "status": "OK", "target": "performance-design.md: clique em Estudos com o relógio do Playwright parado e saldo ainda carregando" },
+    { "id": "NFR4.1", "status": "OK", "target": "performance-design.md: janela de 1280×800 e casca em grade; 1920×1080 fica para a U12 (parcial na U1)" },
+    { "id": "NFR9.1", "status": "OK", "target": "performance-design.md: JSON único por chave versionada, limite de 50 KB no teste" },
+    { "id": "NFR9.2", "status": "OK", "target": "performance-design.md: QuotaExceededError vira STORAGE_FULL, mudança desfeita em memória, syn-storage-alert" },
+    { "id": "NFR5.1", "status": "OK", "target": "performance-design.md: :focus-visible global, tokens de contraste, aria-disabled conferido no teste" },
+    { "id": "NFR6.1", "status": "OK", "target": "performance-design.md: script de verificação dos textos" },
+    { "id": "NFR7.1", "status": "OK", "target": "performance-design.md: ajudante de console error e pageerror; erros previstos com console.warn" },
+    { "id": "NFR13.1", "status": "OK", "target": "performance-design.md: tokens do tema do Tailwind e logo SVG próprio" },
+    { "id": "NFR14.1", "status": "OK", "target": "performance-design.md: ServiceError na tela e em console.warn, sem telemetria" },
+    { "id": "NFR8.1", "status": "OK", "target": "security-design.md: Dockerfile de dois estágios com NODE_VERSION e .dockerignore" },
+    { "id": "NFR8.2", "status": "OK", "target": "security-design.md: no-restricted-syntax no código, verificação de [innerHTML] nos templates, teste que prova as barreiras" },
+    { "id": "NFR8.3", "status": "OK", "target": "security-design.md: botões de compra inativos, sem formulários" },
+    { "id": "NFR8.4", "status": "OK", "target": "security-design.md: cabeçalhos no bloco server com always, cache por expires, conferidos em três respostas" },
+    { "id": "NFR8.5", "status": "OK", "target": "security-design.md: recursos locais e ajudante que barra requisição externa, ignorando data: e blob:" },
+    { "id": "NFR8.6", "status": "OK", "target": "security-design.md: ?falha comparado com a lista de áreas e nunca exibido" },
+    { "id": "NFR10.1", "status": "OK", "target": "logical-components.md: mesma imagem para demonstração e verificação, sem dependência de nuvem" },
+    { "id": "NFR11.1", "status": "OK", "target": "logical-components.md: serviços simulados atrás dos contratos C1 a C3" },
+    { "id": "NFR12.1", "status": "OK", "target": "logical-components.md: comando de verificação com projeto compose próprio na porta 8090" }
+  ]
+}

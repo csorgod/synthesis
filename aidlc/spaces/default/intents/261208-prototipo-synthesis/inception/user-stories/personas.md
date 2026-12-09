@@ -53,7 +53,7 @@ Estas são as pessoas que agem nas histórias. As personas simuladas dentro do p
   - explorar à vontade e voltar ao estado inicial;
   - concluir se o produto é viável e parece um SaaS que se contrataria.
 - **Dores:** demonstração que quebra, dados sem coerência, cara de produto feito às pressas.
-- **Contexto:** computador com Chrome, Firefox ou Safari; pode estar sem internet.
+- **Contexto:** computador com Chrome, Firefox ou Safari.
 
 ## Relações e prioridade
 

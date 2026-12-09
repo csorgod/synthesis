@@ -22,6 +22,24 @@ const FIXED_CHECKS = [
   { label: 'bypassSecurityTrust', pattern: /bypassSecurityTrust/g },
 ];
 
+// Portas de entrada de estilo e endereço montados a partir de dados, proibidas só nos
+// componentes do kit (security-design.md, "Conferência nos templates"). `[style.width.%]`
+// com número continua permitido, porque não casa com `[style]`.
+const KIT_ATTRIBUTE_CHECKS = [
+  '[style]',
+  '[attr.style]',
+  '[href]',
+  '[attr.href]',
+  '[src]',
+  '[attr.src]',
+].map((label) => ({ label, pattern: new RegExp(escapeRegExp(label), 'g') }));
+KIT_ATTRIBUTE_CHECKS.push({ label: 'xlink:href', pattern: /xlink:href/g });
+
+/** Verdadeiro para arquivos dentro de uma pasta `shared/ui/` (o kit visual). */
+export function isKitPath(path) {
+  return /(^|\/)shared\/ui\//.test(path.replaceAll('\\', '/'));
+}
+
 /** Lê a lista de termos proibidos do arquivo do projeto. */
 export function loadTerms(file = TERMS_FILE) {
   const parsed = JSON.parse(readFileSync(file, 'utf8'));
@@ -46,9 +64,12 @@ export function buildTermChecks(terms) {
   }));
 }
 
-/** Confere um texto e devolve cada problema com a linha (a partir de 1) e o termo. */
-export function findTextProblems(content, terms) {
-  const checks = [...FIXED_CHECKS, ...buildTermChecks(terms)];
+/**
+ * Confere um texto e devolve cada problema com a linha (a partir de 1) e o termo. Com
+ * `kit: true`, confere também os atributos proibidos nos componentes do kit.
+ */
+export function findTextProblems(content, terms, { kit = false } = {}) {
+  const checks = [...FIXED_CHECKS, ...buildTermChecks(terms), ...(kit ? KIT_ATTRIBUTE_CHECKS : [])];
   const problems = [];
   content.split(/\r?\n/).forEach((line, index) => {
     for (const check of checks) {
@@ -92,7 +113,7 @@ export function checkFiles(paths, terms = loadTerms()) {
   const problems = [];
   for (const file of collectFiles(paths)) {
     const content = readFileSync(file, 'utf8');
-    for (const problem of findTextProblems(content, terms)) {
+    for (const problem of findTextProblems(content, terms, { kit: isKitPath(file) })) {
       problems.push({ file: relative(PROJECT_ROOT, file).replaceAll('\\', '/'), ...problem });
     }
   }

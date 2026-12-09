@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Só o estilo estrutural da camada de sobreposição do Angular CDK (posição e camadas),
+   sem tema visual (security-design.md da U2, NFR8.9). */
+@import '@angular/cdk/overlay-prebuilt.css';
 
 /* Fontes servidas pelo próprio projeto (licença SIL OFL), sem chamada externa. */
 @font-face {
@@ -63,6 +66,11 @@
   --color-cyan-50: #ecfeff;
   --color-cyan-400: #22d3ee;
   --color-cyan-700: #0e7490;
+  /* Tons que a U1 escrevia soltos nos componentes; agora são tokens (BR3.1). */
+  --color-warning-200: #fcd9a0;
+  --color-faint: #b4b7c0;
+  --color-mist: #a5adc8;
+  --color-track: #f1f2f4;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -104,6 +112,17 @@
   --duration-fast: 150ms;
   --duration-menu: 180ms;
   --duration-slow: 300ms;
+
+  /* Durações do kit (interaction-spec.md, regras de movimento; NFR2.7). Animações só por
+     transform e opacity (BR1.4). Os destaques (contagem, barras, cena) têm duração própria. */
+  --duration-tab: 250ms;
+  --duration-modal-in: 300ms;
+  --duration-modal-out: 220ms;
+  --duration-toast: 180ms;
+  --duration-count: 600ms;
+  --duration-chart: 700ms;
+  --duration-chart-step: 60ms;
+  --duration-link: 400ms;
 }
 
 @layer base {
@@ -161,8 +180,14 @@
       opacity var(--duration-fast) var(--ease-out);
   }
 
-  .syn-btn:active:not([aria-disabled='true']) {
+  .syn-btn:active:not([aria-disabled='true']):not(:disabled) {
     transform: scale(0.98);
+  }
+
+  .syn-btn {
+    position: relative;
+    --syn-btn-bg: transparent;
+    --syn-btn-spinner: var(--color-indigo-600);
   }
 
   .syn-btn-sm {
@@ -171,9 +196,69 @@
     font-size: 13px;
   }
 
+  .syn-btn-lg {
+    height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+
+  /* Botão só com ícone: quadrado, com rótulo acessível obrigatório (BR2.3). */
+  .syn-btn-icon-only {
+    width: 40px;
+    padding: 0;
+  }
+
+  .syn-btn-sm.syn-btn-icon-only {
+    width: 32px;
+  }
+
+  .syn-btn-lg.syn-btn-icon-only {
+    width: 48px;
+  }
+
+  .syn-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Carregando: mesma largura, rótulo escondido e um indicador girando no centro. A camada
+     ::before repete o fundo do botão por cima do rótulo transparente. */
+  .syn-btn[aria-busy='true'] {
+    color: transparent;
+    cursor: progress;
+  }
+
+  .syn-btn[aria-busy='true'] > * {
+    visibility: hidden;
+  }
+
+  .syn-btn[aria-busy='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(var(--syn-btn-bg), var(--syn-btn-bg));
+  }
+
+  .syn-btn[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid var(--syn-btn-spinner);
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: syn-spin 700ms linear infinite;
+  }
+
   .syn-btn-primary {
     background: var(--color-indigo-500);
     color: #fff;
+    --syn-btn-bg: var(--color-indigo-500);
+    --syn-btn-spinner: #fff;
   }
 
   .syn-btn-primary:hover:not([aria-disabled='true']) {
@@ -185,9 +270,10 @@
     background: #fff;
     border-color: var(--color-line);
     color: var(--color-navy-900);
+    --syn-btn-bg: #fff;
   }
 
-  .syn-btn-secondary:hover:not([aria-disabled='true']) {
+  .syn-btn-secondary:hover:not([aria-disabled='true']):not(:disabled) {
     border-color: #cdd0d6;
     background: #fafafb;
   }
@@ -198,16 +284,18 @@
     padding: 0 10px;
   }
 
-  .syn-btn-ghost:hover:not([aria-disabled='true']) {
+  .syn-btn-ghost:hover:not([aria-disabled='true']):not(:disabled) {
     background: var(--color-indigo-50);
   }
 
   .syn-btn-danger {
     background: var(--color-danger-600);
     color: #fff;
+    --syn-btn-bg: var(--color-danger-600);
+    --syn-btn-spinner: #fff;
   }
 
-  .syn-btn-danger:hover {
+  .syn-btn-danger:hover:not([aria-disabled='true']):not(:disabled) {
     background: var(--color-danger-700);
   }
 
@@ -216,8 +304,115 @@
     cursor: not-allowed;
   }
 
-  .syn-btn[aria-disabled='true'] {
+  .syn-btn[aria-disabled='true']:not([aria-busy='true']) {
     opacity: 0.5;
+  }
+
+  /* Anel de foco dos componentes compostos (abas, cartões de escolha, chips): o FocusMonitor
+     marca o foco vindo do teclado, também quando as setas movem o foco por código (BR2.2). */
+  .syn-focus-ring:focus {
+    outline: none;
+  }
+
+  .syn-focus-ring.cdk-keyboard-focused,
+  .syn-focus-ring.cdk-program-focused:focus-visible {
+    outline: 2px solid var(--color-indigo-500);
+    outline-offset: 2px;
+  }
+
+  /* Camada de sobreposição: cada modal ou painel ocupa a janela inteira, com fundo próprio. */
+  .syn-overlay-pane {
+    position: fixed !important;
+    inset: 0;
+  }
+
+  .syn-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(13 22 47 / 0.4);
+    backdrop-filter: blur(4px);
+    animation: syn-fade var(--duration-modal-in) var(--ease-out) both;
+  }
+
+  .syn-modal-dialog {
+    animation: syn-pop-in var(--duration-modal-in) var(--ease-spring) both;
+  }
+
+  .syn-side-panel-dialog {
+    animation: syn-panel-in var(--duration-modal-in) var(--ease-spring) both;
+  }
+
+  .syn-overlay-pane.is-leaving > * {
+    animation: syn-fade-out var(--duration-modal-out) var(--ease-out) both;
+  }
+
+  .syn-toast-enter {
+    animation: syn-toast-in var(--duration-toast) var(--ease-out) both;
+  }
+
+  .syn-toast-leave {
+    animation: syn-fade-out var(--duration-toast) var(--ease-out) both;
+  }
+
+  .syn-tab-panel {
+    animation: syn-tab-in var(--duration-tab) var(--ease-in-out) both;
+  }
+
+  .syn-tab-indicator {
+    transform-origin: 0 0;
+    transition: transform var(--duration-tab) var(--ease-in-out);
+  }
+
+  /* Barras dos gráficos: crescem em 700 ms, em cascata de 60 ms por posição (BR6.2). */
+  .syn-bar-grow-x,
+  .syn-bar-grow-y {
+    animation: syn-grow-x var(--duration-chart) var(--ease-out) both;
+    animation-delay: calc(var(--bar-index, 0) * var(--duration-chart-step));
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+
+  .syn-bar-grow-y {
+    animation-name: syn-grow-y;
+    transform-origin: 50% 100%;
+  }
+
+  .syn-gauge-needle {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    transition: transform var(--duration-chart) var(--ease-out);
+  }
+
+  .syn-count-enter {
+    animation: syn-fade var(--duration-fast) var(--ease-out) both;
+  }
+
+  /* Avatar: falando pisca e balança 2 px; reagindo salta 4 px; esmaecido fica a 50%. */
+  .syn-avatar-talking {
+    animation: syn-sway 1.2s var(--ease-in-out) infinite;
+  }
+
+  .syn-avatar-talking .syn-avatar-eyes {
+    animation: syn-blink 3s step-end infinite;
+  }
+
+  .syn-avatar-reacting {
+    animation: syn-hop 600ms var(--ease-out) 1;
+  }
+
+  .syn-avatar-faded {
+    opacity: 0.5;
+  }
+
+  /* Cena das personas: balões entram com fade, linhas de acordo desenhadas em 400 ms. */
+  .syn-scene-balloon {
+    animation: syn-toast-in var(--duration-toast) var(--ease-out) both;
+  }
+
+  .syn-scene-link {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: syn-draw var(--duration-link) var(--ease-out) both;
   }
 
   .syn-icon-btn {
@@ -397,12 +592,115 @@
   }
 }
 
-/* Movimento reduzido (NFR13, A14): deslocamentos viram um esmaecimento de 150 ms. */
+@keyframes syn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes syn-panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes syn-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes syn-tab-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes syn-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes syn-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes syn-sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes syn-blink {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+}
+
+@keyframes syn-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes syn-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Movimento reduzido (NFR13, A14; BR1.3 da U2): deslocamentos, escalas e contagens viram
+   um esmaecimento de 150 ms, só de opacidade. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-route: 150ms;
     --duration-menu: 150ms;
     --duration-slow: 150ms;
+    --duration-tab: 150ms;
+    --duration-modal-in: 150ms;
+    --duration-modal-out: 150ms;
+    --duration-toast: 150ms;
+    --duration-count: 150ms;
+    --duration-chart: 150ms;
+    --duration-chart-step: 0ms;
+    --duration-link: 150ms;
   }
 
   .syn-route-enter {
@@ -410,11 +708,38 @@
   }
 
   .syn-pop-enter,
-  .syn-menu-enter {
+  .syn-menu-enter,
+  .syn-modal-dialog,
+  .syn-side-panel-dialog,
+  .syn-toast-enter,
+  .syn-tab-panel,
+  .syn-scene-balloon,
+  .syn-bar-grow-x,
+  .syn-bar-grow-y {
     animation-name: syn-fade;
   }
 
-  .syn-skeleton {
+  .syn-scene-link {
+    animation: syn-fade var(--duration-fast) linear both;
+  }
+
+  .syn-tab-indicator {
+    transition-property: opacity;
+  }
+
+  .syn-gauge-needle {
+    transition: none;
+  }
+
+  .syn-skeleton,
+  .syn-avatar-talking,
+  .syn-avatar-talking .syn-avatar-eyes,
+  .syn-avatar-reacting {
+    animation: none;
+  }
+
+  /* Carregando continua visível, sem girar. */
+  .syn-btn[aria-busy='true']::after {
     animation: none;
   }
 

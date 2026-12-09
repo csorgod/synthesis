@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia visual · Synthesis</title>
+<!-- Nesta prévia as fontes vêm do Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-500:#6056FF; --indigo-600:#4A40E0; --indigo-50:#EFEEFF; --indigo-100:#DEDBFF;
+    --navy-900:#0D162F; --navy-800:#16224A; --ink:#3A3F4F; --muted:#6B6F7C; --subtle:#868A97;
+    --canvas:#F9F9FA; --line:#E6E7EA;
+    --success-500:#22C55E; --success-700:#15803D; --success-50:#ECFDF3;
+    --warning-500:#F59E0B; --warning-700:#B45309; --warning-50:#FFFBEB;
+    --danger-500:#EF4444; --danger-600:#DC2626; --danger-700:#B91C1C; --danger-50:#FEF2F2;
+    --pink-400:#F472B6; --pink-100:#FCE7F3; --cyan-400:#22D3EE; --cyan-50:#ECFEFF; --cyan-700:#0E7490;
+    --shadow-card:0 1px 2px rgb(13 22 47 / .04),0 1px 3px rgb(13 22 47 / .06);
+    --shadow-raised:0 8px 24px rgb(13 22 47 / .08);
+    --shadow-overlay:0 24px 64px rgb(13 22 47 / .18);
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --font-head:'Sora',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--font-body);font-size:15px;line-height:24px;color:var(--ink);background:#E9EAEE;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-head);color:var(--navy-900);margin:0;font-weight:600}
+  h1{font-size:28px;line-height:36px}
+  h2{font-size:20px;line-height:28px}
+  h3{font-size:16px;line-height:24px}
+  p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+  :focus-visible{outline:2px solid var(--indigo-500);outline-offset:2px;border-radius:6px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition-duration:150ms!important}}
+
+  /* Barra da prévia (não faz parte do produto) */
+  .preview-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--navy-900);color:#C9CEDF;font-size:13px}
+  .preview-bar strong{color:#fff;font-family:var(--font-head);font-weight:600}
+  .preview-tabs{display:flex;gap:4px;margin-left:12px}
+  .preview-tabs button{all:unset;cursor:pointer;padding:6px 14px;border-radius:9999px;color:#C9CEDF;transition:background .15s,color .15s}
+  .preview-tabs button:hover{background:rgb(255 255 255 / .08);color:#fff}
+  .preview-tabs button[aria-selected="true"]{background:#fff;color:var(--navy-900);font-weight:600}
+  .preview-tabs button:focus-visible{outline:2px solid #fff}
+  .preview-note{margin-left:auto;color:#A5ADC8}
+
+  .screen{display:none;animation:enter .22s var(--ease-out)}
+  .screen.active{display:block}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Casca */
+  .app{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 44px);max-width:1600px;margin:0 auto;background:var(--canvas);box-shadow:0 0 0 1px var(--line)}
+  .sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px}
+  .logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--indigo-500);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:600;font-size:18px}
+  .logo-name{font-family:var(--font-head);font-weight:600;font-size:18px;color:var(--navy-900)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;transition:background .15s,color .15s}
+  .nav a svg{color:var(--subtle);transition:color .15s}
+  .nav a:hover{background:#F3F4F6}
+  .nav a[aria-current="page"]{background:var(--indigo-50);color:var(--indigo-600)}
+  .nav a[aria-current="page"] svg{color:var(--indigo-500)}
+  .nav a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--indigo-500)}
+  .sidebar-foot{margin-top:auto;padding:14px 12px 4px;border-top:1px solid var(--line)}
+  .sidebar-foot .ws{font-weight:600;color:var(--navy-900);font-size:14px}
+  .sidebar-foot .plan{font-size:13px;color:var(--muted)}
+
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{height:64px;display:flex;align-items:center;gap:10px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+  .client-switch{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--navy-900);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .client-switch:hover{border-color:var(--indigo-100);box-shadow:var(--shadow-card)}
+  .client-dot{width:26px;height:26px;border-radius:8px;background:#E8F5EE;color:#1F7A4D;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .spacer{flex:1}
+  .balance{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:9999px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--navy-900);font-weight:600;transition:box-shadow .15s}
+  .balance:hover{box-shadow:var(--shadow-raised)}
+  .balance small{font-weight:500;color:var(--muted);font-size:13px}
+  .icon-btn{position:relative;width:38px;height:38px;border-radius:9999px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:background .15s}
+  .icon-btn:hover{background:#F3F4F6}
+  .badge-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:var(--indigo-500);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center}
+  .user-btn{display:flex;align-items:center;gap:6px;padding:3px;border-radius:9999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+
+  .content{padding:32px;max-width:1264px;width:100%;margin:0 auto}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+  .page-head p{color:var(--muted);margin-top:4px}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:9999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s,transform .15s,border-color .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--indigo-500);color:#fff}
+  .btn-primary:hover{background:var(--indigo-600);box-shadow:0 6px 16px rgb(96 86 255 / .28)}
+  .btn-secondary{background:#fff;color:var(--navy-900);border-color:var(--line)}
+  .btn-secondary:hover{border-color:#CDD0D6;background:#FAFAFB}
+  .btn-ghost{background:transparent;color:var(--indigo-500);padding:0 10px}
+  .btn-ghost:hover{background:var(--indigo-50)}
+  .btn-danger{background:var(--danger-600);color:#fff}
+  .btn-sm{height:32px;padding:0 14px;font-size:13px}
+  .btn-lg{height:48px;padding:0 24px;font-size:15px}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgb(255 255 255 / .35);border-top-color:#fff;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Cartões e etiquetas */
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);padding:24px}
+  .card-hover{transition:transform .15s,box-shadow .15s,border-color .15s}
+  .card-hover:hover{transform:translateY(-2px);box-shadow:var(--shadow-raised);border-color:var(--indigo-100)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .tag-neutral{background:#F3F4F6;color:var(--ink)}
+  .tag-indigo{background:var(--indigo-50);color:var(--indigo-600)}
+  .tag-success{background:var(--success-50);color:var(--success-700)}
+  .tag-warning{background:var(--warning-50);color:var(--warning-700)}
+  .tag-danger{background:var(--danger-50);color:var(--danger-700)}
+  .tag-cyan{background:var(--cyan-50);color:var(--cyan-700)}
+  .tag-soon{background:#fff;color:var(--muted);border:1px dashed #CDD0D6}
+  .link{color:var(--indigo-500);font-weight:600;font-size:14px;text-decoration:none}
+  .link:hover{text-decoration:underline}
+  .muted{color:var(--muted)}
+  .small{font-size:13px;line-height:20px}
+  .tiny{font-size:12px;line-height:16px}
+
+  .grid-2{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+  .grid-2-eq{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .stack{display:flex;flex-direction:column;gap:20px}
+
+  /* Roteiro sugerido */
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;transition:background .15s}
+  .steps li:hover{background:#FAFAFB}
+  .step-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+  .done .step-dot{background:var(--success-50);color:var(--success-700)}
+  .current{background:var(--indigo-50)}
+  .current:hover{background:var(--indigo-50)!important}
+  .current .step-dot{background:var(--indigo-500);color:#fff}
+  .todo .step-dot{background:#F3F4F6;color:var(--muted)}
+  .steps .label{flex:1;font-weight:500;color:var(--navy-900)}
+  .done .label{color:var(--muted)}
+
+  /* Créditos */
+  .big-number{font-family:var(--font-head);font-size:40px;line-height:48px;font-weight:600;color:var(--navy-900)}
+  .split-bar{display:flex;height:10px;border-radius:9999px;overflow:hidden;background:#F1F2F4;margin:14px 0 10px}
+  .split-bar span{display:block;height:100%}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+  /* Tabela */
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:none;padding:10px 14px;border-bottom:1px solid var(--line)}
+  td{padding:14px;border-bottom:1px solid var(--line);font-size:14px}
+  tr:last-child td{border-bottom:none}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:#FAFAFB}
+  .study-name{font-weight:600;color:var(--navy-900)}
+  .progress{height:6px;border-radius:9999px;background:var(--indigo-50);overflow:hidden;width:120px}
+  .progress span{display:block;height:100%;background:var(--indigo-500);border-radius:9999px;position:relative;overflow:hidden}
+  .progress span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .5),transparent);animation:shine 1.6s infinite}
+  @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  /* Tendências */
+  .trend{padding:18px}
+  .trend .life{height:4px;border-radius:9999px;background:#EEF0F3;margin:14px 0 8px;overflow:hidden}
+  .trend .life span{display:block;height:100%;border-radius:9999px}
+  .trend-foot{display:flex;flex-direction:column;gap:2px}
+  .trend-foot span,.trend-foot b{white-space:nowrap}
+
+  /* Avatares */
+  .avatar{display:inline-block;border-radius:10px;overflow:hidden;flex:none;background:#eee}
+  .avatar svg{display:block;width:100%;height:100%}
+  .avatar-round{border-radius:9999px}
+  .avatar-stack{display:flex}
+  .avatar-stack .avatar{border:2px solid #fff;margin-left:-8px;border-radius:9999px}
+  .avatar-stack .avatar:first-child{margin-left:0}
+  .talking{animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+  /* Novo estudo */
+  .stepper{display:flex;align-items:center;gap:8px;list-style:none;margin:0 0 28px;padding:0}
+  .stepper li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--muted)}
+  .stepper .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .stepper .ok .dot{background:var(--indigo-500);border-color:var(--indigo-500);color:#fff}
+  .stepper .ok{color:var(--ink)}
+  .stepper .now .dot{background:var(--indigo-500);border-color:var(--indigo-500);color:#fff;box-shadow:0 0 0 4px var(--indigo-50)}
+  .stepper .now{color:var(--navy-900);font-weight:600}
+  .stepper .sep{width:28px;height:1px;background:var(--line)}
+  .review-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+  .review-block{padding:20px 24px}
+  .review-block + .review-block{border-top:1px solid var(--line)}
+  .review-block .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .review-block dt{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .review-block dd{margin:0;color:var(--navy-900);font-weight:500}
+  .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .crumbs svg{color:var(--subtle)}
+  .stimuli{display:flex;gap:14px;margin-top:6px}
+  .stim{width:180px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .stim .thumb{height:110px;position:relative}
+  .stim .cap{padding:8px 12px;font-size:13px}
+  .stim .cap b{color:var(--navy-900)}
+  .q-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .q-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--navy-900)}
+  .estimate{position:sticky;top:20px;border-radius:24px;padding:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-raised)}
+  .estimate .calc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}
+  .estimate .calc b{color:var(--navy-900);font-weight:600}
+  .estimate .total{font-family:var(--font-head);font-size:40px;line-height:48px;font-weight:600;color:var(--navy-900);margin:8px 0 2px}
+  .estimate .total small{font-size:18px;font-weight:500;color:var(--muted)}
+  .estimate .total .approx{display:block;font-family:var(--font-body);font-size:14px;line-height:20px;font-weight:500;color:var(--muted);margin-top:14px}
+  .estimate dl{margin:20px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px 12px;font-size:14px}
+  .estimate dt{color:var(--muted)}
+  .estimate dd{margin:0;text-align:right;color:var(--navy-900);font-weight:600}
+  .estimate .btn{width:100%}
+  .estimate .fine{margin-top:12px;font-size:12px;line-height:18px;color:var(--muted);text-align:center}
+  .footer-bar{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .insufficient{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--warning-50);border:1px solid #FCD9A0;color:var(--warning-700);font-size:13px;line-height:20px}
+
+  /* Relatório */
+  .report-actions{display:flex;gap:8px}
+  .disclaimer{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
+  .winner{position:relative;border:2px solid var(--indigo-500);box-shadow:0 0 0 6px var(--indigo-50),var(--shadow-card)}
+  .winner .ribbon{position:absolute;top:-12px;left:20px}
+  .winner-body{display:flex;gap:18px;align-items:center}
+  .winner .thumb{width:120px;height:120px;border-radius:12px;flex:none;position:relative;overflow:hidden}
+  .pct{font-family:var(--font-head);font-size:40px;line-height:44px;font-weight:600;color:var(--navy-900)}
+  .bar-row{display:grid;grid-template-columns:28px 160px 1fr 48px;gap:12px;align-items:center;padding:10px 0}
+  .bar-row .v{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .track{height:14px;border-radius:9999px;background:#F1F2F4;overflow:hidden}
+  .fill{height:100%;border-radius:9999px;width:0;transition:width .7s var(--ease-out)}
+  .bar-row .val{text-align:right;font-weight:600;color:var(--navy-900)}
+  .persona-list{list-style:none;margin:0;padding:0}
+  .persona-list li{display:grid;grid-template-columns:36px 1fr 110px 110px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .persona-list li:last-child{border-bottom:none}
+  .persona-list .who b{display:block;color:var(--navy-900);font-size:14px;font-weight:600;line-height:20px}
+  .persona-list .who span{font-size:12px;color:var(--muted)}
+  .mini{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy-900)}
+  .mini .track{height:6px;flex:1}
+  .quote{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+  .quote:last-child{border-bottom:none}
+  .bubble{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:14px;line-height:22px;color:var(--ink)}
+  .bubble .meta{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+  .method{background:var(--navy-900);color:#C9CEDF;border:none}
+  .method h2{color:#fff}
+  .method .src{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap}
+  .method .src div b{display:block;font-family:var(--font-head);font-size:28px;line-height:34px;color:#fff;font-weight:600}
+  .method .src div span{font-size:13px;color:#A5ADC8}
+  .seg-tabs{display:flex;gap:4px;padding:4px;background:#F3F4F6;border-radius:9999px;width:max-content}
+  .seg-tabs button{all:unset;cursor:pointer;padding:6px 14px;border-radius:9999px;font-size:13px;font-weight:600;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
+  .seg-tabs button[aria-pressed="true"]{background:#fff;color:var(--navy-900);box-shadow:var(--shadow-card)}
+
+  /* Sistema visual */
+  .ds{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
+  .ds section{margin-top:44px}
+  .ds h2{margin-bottom:6px}
+  .ds .lead{color:var(--muted);margin-bottom:20px}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .swatch .chip{height:72px}
+  .swatch .meta{padding:10px 12px;font-size:12px;line-height:18px}
+  .swatch .meta b{display:block;color:var(--navy-900);font-size:13px}
+  .type-row{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  .type-row .spec{font-size:12px;color:var(--muted)}
+  .row-wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .avatar-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+  .people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .person-card{text-align:center;padding:24px 18px;cursor:pointer}
+  .person-card .avatar{margin:0 auto 14px}
+  .person-card b{display:block;color:var(--navy-900);font-family:var(--font-head);font-weight:600}
+  .person-card .role{font-size:13px;color:var(--muted)}
+  .person-card .tag{margin-top:12px}
+  .new-ws{border:1.5px dashed #CDD0D6;background:#FCFCFD;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .new-ws .plus{width:72px;height:72px;border-radius:9999px;background:var(--indigo-50);color:var(--indigo-500);display:grid;place-items:center;margin-bottom:14px}
+  .toast{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--navy-900);color:#fff;font-size:14px;box-shadow:var(--shadow-overlay)}
+  .toast .ok{width:22px;height:22px;border-radius:50%;background:var(--success-500);display:grid;place-items:center}
+  .field{display:flex;flex-direction:column;gap:6px;width:320px}
+  .field label{font-size:13px;font-weight:600;color:var(--navy-900)}
+  .field input{height:42px;border-radius:10px;border:1px solid var(--line);padding:0 14px;font:inherit;color:var(--navy-900);transition:border-color .15s,box-shadow .15s}
+  .field input:focus{outline:none;border-color:var(--indigo-500);box-shadow:0 0 0 4px var(--indigo-50)}
+  .field.error input{border-color:var(--danger-500)}
+  .field .err{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--danger-700)}
+  .skeleton{height:14px;border-radius:8px;background:linear-gradient(90deg,#EEF0F3 0%,#F6F7F9 50%,#EEF0F3 100%);background-size:200% 100%;animation:sk 1.2s ease-in-out infinite}
+  @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+  .note{margin-top:12px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="preview-bar" role="banner">
+  <strong>Prévia visual</strong>
+  <div class="preview-tabs" role="tablist" aria-label="Telas da prévia">
+    <button role="tab" aria-selected="true" data-screen="ds">Sistema visual</button>
+    <button role="tab" aria-selected="false" data-screen="home">Início</button>
+    <button role="tab" aria-selected="false" data-screen="review">Revisão do estudo</button>
+    <button role="tab" aria-selected="false" data-screen="report">Relatório</button>
+  </div>
+  <span class="preview-note">Página estática, dados fictícios. Os botões não navegam.</span>
+</div>
+
+<!-- ============ SISTEMA VISUAL ============ -->
+<div class="screen active" id="ds">
+  <div class="ds">
+    <div class="logo" style="padding:0 0 10px"><div class="logo-mark">S</div><div class="logo-name">Synthesis</div></div>
+    <h1>Sistema visual</h1>
+    <p class="muted" style="margin-top:6px">Base para todas as telas do protótipo. Índigo como cor de ação, navy para texto, rosa e ciano só em avatares, gráficos e destaques.</p>
+
+    <section>
+      <h2>Cores</h2>
+      <p class="lead">Texto sempre com contraste AA. Verde, âmbar e vermelho aparecem em barras e ícones, com a palavra ou o número escritos ao lado.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section>
+      <h2>Tipografia</h2>
+      <p class="lead">Sora nos títulos e números de destaque, Inter no texto.</p>
+      <div class="type-row"><div class="spec">Destaque · Sora 40/48</div><div style="font-family:var(--font-head);font-size:40px;line-height:48px;font-weight:600;color:var(--navy-900)" class="num">72%</div></div>
+      <div class="type-row"><div class="spec">Título de página · Sora 28/36</div><h1>Lançamento verão</h1></div>
+      <div class="type-row"><div class="spec">Título de seção · Sora 20/28</div><h2>Indicador por persona</h2></div>
+      <div class="type-row"><div class="spec">Título de cartão · Sora 16/24</div><h3>Créditos deste mês</h3></div>
+      <div class="type-row"><div class="spec">Texto · Inter 15/24</div><p>72% das personas veriam a versão B de forma positiva. O resultado é uma simulação e serve como hipótese para a decisão.</p></div>
+      <div class="type-row"><div class="spec">Pequeno · Inter 13/20</div><p class="small muted">Renova em 12 dias · Atualizado agora</p></div>
+    </section>
+
+    <section>
+      <h2>Botões</h2>
+      <p class="lead">Pílulas com verbo e objeto. Hover em 150 ms; pressionar reduz a escala para 98%.</p>
+      <div class="row-wrap">
+        <button class="btn btn-primary btn-lg">Rodar estudo</button>
+        <button class="btn btn-primary">Criar estudo</button>
+        <button class="btn btn-secondary">Fazer upgrade</button>
+        <button class="btn btn-ghost">Ver extrato</button>
+        <button class="btn btn-danger btn-sm">Remover</button>
+        <button class="btn btn-primary" aria-busy="true"><span class="spinner"></span>Rodando</button>
+        <button class="btn btn-primary" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Etiquetas, campos e avisos</h2>
+      <p class="lead">Situação sempre escrita. Erros dizem o que aconteceu e o que fazer.</p>
+      <div class="row-wrap" style="margin-bottom:22px">
+        <span class="tag tag-indigo">Roteiro principal</span>
+        <span class="tag tag-success">Análise aprovada</span>
+        <span class="tag tag-warning">Vence em 3 dias</span>
+        <span class="tag tag-danger">Diverge</span>
+        <span class="tag tag-cyan">Passageiro</span>
+        <span class="tag tag-neutral">Duradouro</span>
+        <span class="tag tag-soon">Em breve</span>
+      </div>
+      <div class="row-wrap" style="align-items:flex-start;gap:28px">
+        <div class="field">
+          <label for="f1">Nome do cliente</label>
+          <input id="f1" value="Brisa Botânica">
+        </div>
+        <div class="field error">
+          <label for="f2">E-mail corporativo</label>
+          <input id="f2" value="marina@gmail.com" aria-describedby="f2e" aria-invalid="true">
+          <span class="err" id="f2e"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Use o e-mail da sua empresa para entrar.</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="toast" role="status"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Link copiado. Ele abre neste navegador.</div>
+          <div style="width:320px" aria-busy="true"><div class="skeleton" style="width:60%;margin-bottom:10px"></div><div class="skeleton" style="width:90%;margin-bottom:10px"></div><div class="skeleton" style="width:75%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Avatares em pixel art</h2>
+      <p class="lead">Montados por partes a partir do identificador de cada persona. A mesma persona tem sempre o mesmo rosto.</p>
+      <div class="avatar-grid" id="avatarGrid"></div>
+    </section>
+
+    <section>
+      <h2>Com quem você quer entrar?</h2>
+      <p class="lead">Todos veem a mesma agência. Muda o cliente que abre primeiro.</p>
+      <div class="people">
+        <div class="card card-hover person-card" tabindex="0">
+          <span class="avatar avatar-round" data-seed="marina-duarte" data-size="72"></span>
+          <b>Marina Duarte</b><div class="role">Gerente de contas</div><div class="small muted" style="margin-top:6px">Brisa Botânica · Produto novo</div>
+          <span class="tag tag-indigo">Roteiro principal</span>
+        </div>
+        <div class="card card-hover person-card" tabindex="0">
+          <span class="avatar avatar-round" data-seed="caio-ferreira" data-size="72"></span>
+          <b>Caio Ferreira</b><div class="role">Analista de mídia social</div><div class="small muted" style="margin-top:6px">Movi Academias · Campanha</div>
+        </div>
+        <div class="card card-hover person-card" tabindex="0">
+          <span class="avatar avatar-round" data-seed="luana-prado" data-size="72"></span>
+          <b>Luana Prado</b><div class="role">Planejamento estratégico</div><div class="small muted" style="margin-top:6px">Pila · Negócio novo</div>
+        </div>
+        <div class="card card-hover person-card new-ws" tabindex="0">
+          <div class="plus"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <b>Começar do zero</b><div class="role">Crie o workspace da sua empresa</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ CASCA (modelo copiado nas três telas) ============ -->
+<template id="shell">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><div class="logo-mark">S</div><div class="logo-name">Synthesis</div></div>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#" data-nav="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></svg>Clientes</a>
+        <a href="#" data-nav="studies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>Estudos</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/></svg>Audiências</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M7 19a5 5 0 0 1 10 0M8 2v3M16 2v3"/></svg>Personas</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Tendências</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Conversa</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Integrações</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7"/><circle cx="18" cy="17" r="2.5"/><path d="M18 13v1.5M18 19.5V21M14 17h1.5M20.5 17H22"/></svg>Equipe</a>
+      </nav>
+      <div class="sidebar-foot"><div class="ws">Faísca Marketing</div><div class="plan">Plano Business</div><div class="plan">6 de 10 usuários</div></div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="client-switch" aria-haspopup="listbox" aria-expanded="false"><span class="client-dot">B</span>Brisa Botânica<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#868A97" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="spacer"></div>
+        <button class="balance" aria-label="Saldo: 2.000 créditos. Ver detalhes" data-balance-btn>
+          <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#EFEEFF" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#6056FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="57.2 88" transform="rotate(-90 18 18)" data-ring/></svg>
+          <span class="num" data-balance>2.000</span><small>créditos</small>
+        </button>
+        <button class="btn btn-secondary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>Fazer upgrade</button>
+        <button class="btn btn-primary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M12 5v14M5 12h14"/></svg>Comprar créditos</button>
+        <button class="icon-btn" aria-label="Estudos em andamento: 1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span class="badge-count">1</span></button>
+        <button class="icon-btn" aria-label="Abrir conversa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
+        <button class="user-btn" aria-label="Menu de Marina Duarte"><span class="avatar avatar-round" data-seed="marina-duarte" data-size="30"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#868A97" stroke-width="2" style="margin-right:6px"><path d="m6 9 6 6 6-6"/></svg></button>
+      </header>
+      <main class="content" data-slot></main>
+    </div>
+  </div>
+</template>
+
+<!-- ============ INÍCIO ============ -->
+<div class="screen" id="home" data-nav-active="home">
+  <template data-content>
+    <div class="page-head">
+      <div><h1>Bom dia, Marina</h1><p>Brisa Botânica está aberta. Você tem 1 estudo rodando e 3 sugestões novas.</p></div>
+      <button class="btn btn-primary btn-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M12 5v14M5 12h14"/></svg>Novo estudo</button>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="h-roteiro">
+        <div class="card-head"><h3 id="h-roteiro">Roteiro sugerido para o Sérum Vitamina C Brisa</h3><span class="tag tag-indigo">2 de 4</span></div>
+        <ol class="steps">
+          <li class="done"><span class="step-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Revisar a análise de mercado</span><span class="small muted">feito em 02/12</span></li>
+          <li class="done"><span class="step-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="label">Montar a audiência com CRM e pesquisa</span><span class="small muted">feito em 05/12</span></li>
+          <li class="current"><span class="step-dot">3</span><span class="label">Comparar os dois conceitos da campanha</span><button class="btn btn-primary btn-sm">Continuar</button></li>
+          <li class="todo"><span class="step-dot">4</span><span class="label">Ler e compartilhar o relatório com a cliente</span></li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="h-cred">
+        <div class="card-head"><h3 id="h-cred">Créditos deste mês</h3><a class="link" href="#">Ver extrato</a></div>
+        <div class="big-number num" data-count="2000">2.000</div>
+        <p class="small muted">disponíveis</p>
+        <div class="split-bar" aria-hidden="true"><span style="width:65%;background:var(--indigo-500)"></span><span style="width:35%;background:var(--cyan-400)"></span></div>
+        <div class="legend"><span><i style="background:var(--indigo-500)"></i>1.300 do mês</span><span><i style="background:var(--cyan-400)"></i>700 extras</span></div>
+        <p class="small muted" style="margin-top:16px">Renova em 12 dias. O consumo usa primeiro o saldo do mês.</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px;padding:8px 10px 6px" aria-labelledby="h-est">
+      <div class="card-head" style="padding:14px 14px 0;margin-bottom:6px"><h3 id="h-est">Estudos em andamento e recentes</h3><a class="link" href="#">Ver todos</a></div>
+      <table>
+        <thead><tr><th scope="col">Estudo</th><th scope="col">Cliente</th><th scope="col">Tipo</th><th scope="col">Situação</th><th scope="col">Atualizado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="study-name">Rotina de inverno</span></td><td>Brisa Botânica</td><td>Aprofundado</td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Rotina de inverno"><span style="width:62%"></span></div><span class="small muted">62% · cerca de 1 min</span></div></td><td class="muted">agora</td></tr>
+          <tr><td><span class="study-name">Embalagem refil</span></td><td>Brisa Botânica</td><td>Comparativo entre versões</td><td><span class="tag tag-success">Concluído</span></td><td class="muted">03/12</td></tr>
+          <tr><td><span class="study-name">Plano anual sem fidelidade</span></td><td>Movi Academias</td><td>Rápido</td><td><span class="tag tag-success">Concluído</span></td><td class="muted">01/12</td></tr>
+          <tr><td><span class="study-name">Nome do cartão pré-pago</span></td><td>Pila</td><td>Comparativo entre versões</td><td><span class="tag tag-neutral">Rascunho</span></td><td class="muted">28/11</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid-2" style="margin-top:20px">
+      <section aria-labelledby="h-tend">
+        <div class="card-head"><h3 id="h-tend">Tendências para seus clientes</h3><a class="link" href="#">Ver tendências</a></div>
+        <div class="grid-3">
+          <article class="card card-hover trend">
+            <span class="tag tag-cyan">Assunto em alta</span>
+            <h3 style="margin-top:10px">Skincare de 3 minutos</h3>
+            <p class="small muted">Rotinas curtas antes do trabalho</p>
+            <div class="life"><span style="width:80%;background:var(--indigo-500)"></span></div>
+            <div class="small trend-foot"><span class="muted">Vida estimada: 9 dias</span><b style="color:var(--success-700)">Relevância alta</b></div>
+          </article>
+          <article class="card card-hover trend">
+            <span class="tag tag-neutral">Meme</span>
+            <h3 style="margin-top:10px">"Eu antes do protetor"</h3>
+            <p class="small muted">Fotos de antes e depois exageradas</p>
+            <div class="life"><span style="width:45%;background:linear-gradient(90deg,var(--indigo-500),#A5ADC8)"></span></div>
+            <div class="small trend-foot"><span class="muted">Vida estimada: 4 dias</span><b style="color:var(--warning-700)">Relevância média</b></div>
+          </article>
+          <article class="card card-hover trend">
+            <span class="tag tag-indigo">Pessoa em alta</span>
+            <h3 style="margin-top:10px">Duda Arantes</h3>
+            <p class="small muted">Dermatologista de vídeos curtos</p>
+            <div class="life"><span style="width:62%;background:var(--indigo-500)"></span></div>
+            <div class="small trend-foot"><span class="muted">Vida estimada: 15 dias</span><b style="color:var(--success-700)">Relevância alta</b></div>
+          </article>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="h-sug">
+        <div class="card-head"><h3 id="h-sug">Sugestões pendentes</h3><a class="link" href="#">Revisar</a></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:12px;align-items:center"><span class="avatar avatar-round" data-seed="renata-okabe" data-size="36"></span><div><b style="color:var(--navy-900);font-size:14px">Versão em refil de 15 ml</b><p class="small muted">Motivada por Renata, 29 anos · potencial alto</p></div></div>
+          <div style="display:flex;gap:12px;align-items:center"><span class="avatar avatar-round" data-seed="sueli-ramos" data-size="36"></span><div><b style="color:var(--navy-900);font-size:14px">Guia de uso para pele madura</b><p class="small muted">Motivada por Sueli, 52 anos · potencial médio</p></div></div>
+          <div style="display:flex;gap:12px;align-items:center"><span class="avatar avatar-round" data-seed="julia-matos" data-size="36"></span><div><b style="color:var(--navy-900);font-size:14px">Campanha "3 minutos antes do trabalho"</b><p class="small muted">A partir de Skincare de 3 minutos</p></div></div>
+        </div>
+      </section>
+    </div>
+  </template>
+</div>
+
+<!-- ============ REVISÃO DO ESTUDO ============ -->
+<div class="screen" id="review" data-nav-active="studies">
+  <template data-content>
+    <div class="page-head" style="margin-bottom:20px">
+      <div><h1>Novo estudo</h1><p>Confira tudo antes de rodar. Você só gasta créditos depois de confirmar.</p></div>
+      <span class="tag tag-neutral">Rascunho salvo agora</span>
+    </div>
+    <ol class="stepper" aria-label="Passos do estudo">
+      <li class="ok"><span class="dot">✓</span>Tipo</li><li class="sep" aria-hidden="true"></li>
+      <li class="ok"><span class="dot">✓</span>Objetivo</li><li class="sep" aria-hidden="true"></li>
+      <li class="ok"><span class="dot">✓</span>Estímulos</li><li class="sep" aria-hidden="true"></li>
+      <li class="ok"><span class="dot">✓</span>Audiência</li><li class="sep" aria-hidden="true"></li>
+      <li class="ok"><span class="dot">✓</span>Perguntas</li><li class="sep" aria-hidden="true"></li>
+      <li class="now" aria-current="step"><span class="dot">6</span>Revisão</li>
+    </ol>
+
+    <div class="review-grid">
+      <div class="card" style="padding:0">
+        <div class="review-block"><div class="row"><dl style="margin:0"><dt>Tipo e destino</dt><dd>Comparativo entre versões</dd><dd class="crumbs small" style="color:var(--muted);font-weight:500;margin-top:2px">Brisa Botânica <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg> Sérum Vitamina C Brisa <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg> Lançamento verão</dd></dl><button class="btn btn-ghost btn-sm">Editar</button></div></div>
+        <div class="review-block"><div class="row"><dl style="margin:0"><dt>Objetivo</dt><dd>Aceitação do público</dd></dl><button class="btn btn-ghost btn-sm">Editar</button></div></div>
+        <div class="review-block"><div class="row"><dl style="margin:0"><dt>Estímulos</dt><dd>2 versões</dd></dl><button class="btn btn-ghost btn-sm">Editar</button></div>
+          <div class="stimuli">
+            <div class="stim"><div class="thumb" data-stim="A"></div><div class="cap"><b>A</b> · Pele de verão</div></div>
+            <div class="stim"><div class="thumb" data-stim="B"></div><div class="cap"><b>B</b> · Rotina em 3 passos</div></div>
+          </div>
+        </div>
+        <div class="review-block"><div class="row"><dl style="margin:0"><dt>Audiência</dt><dd>Clientes CRM + pesquisa · 20 personas</dd><dd class="small" style="color:var(--muted);font-weight:500;margin-top:2px">8 do CRM, 6 da pesquisa própria, 6 da biblioteca do Synthesis</dd></dl><button class="btn btn-ghost btn-sm">Editar</button></div>
+          <div class="avatar-stack" style="margin-top:12px" id="reviewStack"></div>
+        </div>
+        <div class="review-block"><div class="row"><dl style="margin:0"><dt>Perguntas</dt><dd>Perguntas padrão do objetivo</dd></dl><button class="btn btn-ghost btn-sm">Editar</button></div>
+          <ul class="q-list">
+            <li><span class="tag tag-neutral">Padrão</span>O que você sente ao ver esta peça?</li>
+            <li><span class="tag tag-neutral">Padrão</span>De 0 a 10, quanto esta peça combina com você?</li>
+            <li><span class="tag tag-neutral">Padrão</span>O que faria você ignorar este anúncio?</li>
+          </ul>
+          <p class="tiny muted" style="margin-top:8px">As perguntas padrão contam como uma pergunta na estimativa.</p>
+        </div>
+      </div>
+
+      <aside class="estimate" aria-labelledby="h-estimate">
+        <h3 id="h-estimate">Estimativa</h3>
+        <div class="calc num"><b>20</b> personas <span>×</span> <b>2</b> versões <span>×</span> <b>1</b> pergunta</div>
+        <div class="total num" aria-live="polite"><span class="approx">Cerca de</span>40 <small>créditos</small></div>
+        <dl class="num">
+          <dt>Tempo estimado</dt><dd>menos de 1 minuto</dd>
+          <dt>Saldo agora</dt><dd>2.000 créditos</dd>
+          <dt>Saldo depois</dt><dd>1.960 créditos</dd>
+          <dt>Usa primeiro</dt><dd>saldo do mês</dd>
+        </dl>
+        <button class="btn btn-primary btn-lg" id="runBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Rodar estudo</button>
+        <p class="fine">O resultado é uma simulação com as personas desta audiência e serve como hipótese para a decisão.</p>
+        <div class="insufficient" role="note"><b>Como fica sem saldo:</b> Seu saldo não cobre esta ação. Compre créditos extras ou faça upgrade do plano.</div>
+      </aside>
+    </div>
+    <div class="footer-bar"><button class="btn btn-secondary">Voltar</button><span class="small muted">Passo 6 de 6</span></div>
+  </template>
+</div>
+
+<!-- ============ RELATÓRIO ============ -->
+<div class="screen" id="report" data-nav-active="studies">
+  <template data-content>
+    <div class="page-head" style="align-items:flex-start">
+      <div>
+        <div class="small muted" style="margin-bottom:6px">Brisa Botânica · Sérum Vitamina C Brisa</div>
+        <h1>Lançamento verão</h1>
+        <p>Comparativo entre versões · Aceitação do público · Concluído em 08/12</p>
+        <span class="disclaimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Simulação com 20 personas. O resultado é uma hipótese, não uma previsão.</span>
+      </div>
+      <div class="report-actions">
+        <button class="btn btn-secondary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Exportar PDF</button>
+        <button class="btn btn-secondary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copiar link</button>
+        <button class="btn btn-primary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar por e-mail</button>
+      </div>
+    </div>
+
+    <div class="grid-2-eq" style="grid-template-columns:1fr 1.4fr">
+      <section class="card winner" aria-labelledby="h-win">
+        <span class="tag tag-indigo ribbon" style="background:var(--indigo-500);color:#fff">Versão vencedora</span>
+        <div class="winner-body" style="margin-top:6px">
+          <div class="thumb" data-stim="B"></div>
+          <div>
+            <h2 id="h-win">B · Rotina em 3 passos</h2>
+            <div class="pct num" data-count="72" data-suffix="%">72%</div>
+            <p class="small muted">das personas veriam esta versão de forma positiva</p>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="tag tag-success"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Confiança: alta</span>
+          <span class="small">Diferença de 18 pontos com 20 personas.</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-acc">
+        <div class="card-head"><h3 id="h-acc">Aceitação do público por versão</h3><button class="btn btn-ghost btn-sm">Ver em tabela</button></div>
+        <figure style="margin:0">
+          <div class="bar-row"><span class="v" style="background:#F1F2F4;color:var(--ink)">A</span><span class="small">Pele de verão</span><div class="track"><div class="fill" data-w="54" style="background:#A5ADC8"></div></div><span class="val num">54%</span></div>
+          <div class="bar-row"><span class="v" style="background:var(--indigo-500);color:#fff">B</span><span class="small"><b style="color:var(--navy-900)">Rotina em 3 passos</b></span><div class="track"><div class="fill" data-w="72" style="background:var(--indigo-500)"></div></div><span class="val num">72%</span></div>
+          <figcaption class="tiny muted" style="margin-top:10px">Média do indicador das 20 personas, de 0 a 100%.</figcaption>
+        </figure>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="tag tag-neutral">Clientes atuais: B 78%, A 51%</span>
+          <span class="tag tag-neutral">Novas clientes: B 66%, A 57%</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px" aria-labelledby="h-ind">
+      <div class="card-head"><h3 id="h-ind">Indicador por persona</h3>
+        <div class="seg-tabs" role="group" aria-label="Versão mostrada"><button aria-pressed="false" data-ver="A">Versão A</button><button aria-pressed="true" data-ver="B">Versão B</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:32px">
+        <figure style="margin:0">
+          <svg id="dist" viewBox="0 0 360 220" width="100%" role="img" aria-label="Distribuição das 20 personas por faixa do indicador"></svg>
+          <figcaption class="tiny muted">Quantidade de personas por faixa do indicador. <a class="link" href="#" style="font-size:12px">Ver em tabela</a></figcaption>
+        </figure>
+        <ul class="persona-list" id="personaList" aria-label="Personas e indicadores"></ul>
+      </div>
+    </section>
+
+    <div class="grid-2-eq" style="margin-top:20px">
+      <section class="card" aria-labelledby="h-falas">
+        <div class="card-head"><h3 id="h-falas">Falas das personas</h3><a class="link" href="#">Ver todas (40)</a></div>
+        <div class="quote"><span class="avatar avatar-round talking" data-seed="renata-okabe" data-size="36"></span><div class="bubble"><span class="meta">Renata, 29 anos · Campinas · Versão B</span>Gostei de ver a ordem certa de usar. Eu sempre fico na dúvida se o sérum vem antes ou depois do hidratante.</div></div>
+        <div class="quote"><span class="avatar avatar-round" data-seed="sueli-ramos" data-size="36"></span><div class="bubble"><span class="meta">Sueli, 52 anos · Santo André · Versão A</span>Bonita, mas parece propaganda de protetor. Não entendi que era sérum.</div></div>
+        <div class="quote"><span class="avatar avatar-round" data-seed="taina-ribeiro" data-size="36"></span><div class="bubble"><span class="meta">Tainá, 31 anos · Guarulhos · Versão B</span>Três passos eu consigo fazer de manhã. Se fosse mais que isso eu nem tentava.</div></div>
+      </section>
+      <section class="card" aria-labelledby="h-obj">
+        <div class="card-head"><h3 id="h-obj">Objeções e ajustes</h3></div>
+        <ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:10px">
+          <li><b style="color:var(--navy-900)">Preço não aparece</b> <span class="muted small">· citado por 7 personas</span><br><span class="small">Ajuste sugerido: mostrar o preço ou "a partir de" no último quadro.</span></li>
+          <li><b style="color:var(--navy-900)">Versão A confunde com protetor solar</b> <span class="muted small">· citado por 6 personas</span><br><span class="small">Ajuste sugerido: deixar o nome do produto visível no primeiro segundo.</span></li>
+          <li><b style="color:var(--navy-900)">Dúvida sobre pele sensível</b> <span class="muted small">· citado por 4 personas</span><br><span class="small">Ajuste sugerido: incluir "testado em pele sensível" se for verdade.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card method" style="margin-top:20px" aria-labelledby="h-como">
+      <h2 id="h-como">Como foi feito</h2>
+      <p style="margin-top:6px">As personas leram as duas versões e responderam às perguntas padrão de aceitação. O indicador de cada persona vai de 0 a 100% e mede o quanto ela veria a peça de forma positiva.</p>
+      <div class="src num">
+        <div><b>20</b><span>personas no painel</span></div>
+        <div><b>8</b><span>do CRM da cliente</span></div>
+        <div><b>6</b><span>da pesquisa própria</span></div>
+        <div><b>6</b><span>da biblioteca do Synthesis</span></div>
+        <div><b>40</b><span>respostas · 40 créditos</span></div>
+      </div>
+      <p class="small" style="margin-top:16px;color:#A5ADC8">Análise de mercado aprovada em 02/12. Confiança alta porque a diferença entre as versões passou de 15 pontos com 20 personas ou mais.</p>
+    </section>
+  </template>
+</div>
+
+<script>
+/* ---------- Avatares em pixel art: gerados por partes, determinísticos ---------- */
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let s=hash(seed)||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%10000)/10000;};}
+const SKIN=['#F7D7C4','#EDBB99','#D49A6A','#B07A4F','#8D5A3B','#5E3B26'];
+const HAIR=['#1F1A17','#3B2A20','#6B4423','#A0522D','#D9A066','#E8D3A2','#7A3B69','#5B5F97'];
+const SHIRT=['#6056FF','#16224A','#F472B6','#22D3EE','#22C55E','#F59E0B','#4A40E0','#868A97'];
+const BG=['#EFEEFF','#FCE7F3','#CFFAFE','#ECFDF3','#FFFBEB'];
+function avatarSVG(seed){
+  const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)];
+  const skin=pick(SKIN),hair=pick(HAIR),shirt=pick(SHIRT),bg=pick(BG);
+  const hairStyle=Math.floor(r()*6),glasses=r()<.25,earring=r()<.25,eye='#1F1A17';
+  const px=[];const P=(x,y,c)=>px.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`);
+  const rect=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)P(x,y,c);};
+  rect(0,0,15,15,bg);
+  // cabelo longo atrás
+  if(hairStyle===2||hairStyle===4) rect(3,4,12,12,hair);
+  // pescoço e roupa
+  rect(6,11,9,12,skin); rect(3,13,12,15,shirt); rect(2,14,13,15,shirt); P(7,13,skin);P(8,13,skin);
+  // rosto
+  rect(4,4,11,10,skin); rect(5,11,10,11,skin);
+  // cabelo
+  if(hairStyle===0){rect(4,2,11,4,hair);P(4,5,hair);P(11,5,hair);}
+  if(hairStyle===1){rect(4,2,11,3,hair);rect(3,3,3,6,hair);rect(12,3,12,6,hair);P(9,4,hair);P(10,4,hair);P(11,4,hair);}
+  if(hairStyle===2){rect(4,2,11,4,hair);rect(3,3,3,12,hair);rect(12,3,12,12,hair);}
+  if(hairStyle===3){rect(5,1,10,1,hair);rect(4,2,11,3,hair);P(4,4,hair);P(5,4,hair);}
+  if(hairStyle===4){rect(4,2,11,3,hair);rect(3,3,3,11,hair);rect(12,3,12,11,hair);rect(4,4,6,4,hair);}
+  if(hairStyle===5){rect(3,1,12,3,hair);rect(6,0,9,0,hair);P(3,4,hair);P(12,4,hair);}
+  // olhos, bochechas, boca
+  P(6,7,eye);P(9,7,eye);
+  P(5,9,'#F4A7B9');P(10,9,'#F4A7B9');
+  P(7,9,'#9A4A3B');P(8,9,'#9A4A3B');
+  if(glasses){['#16224A'].forEach(c=>{rect(5,6,7,6,c);rect(8,6,10,6,c);P(5,7,c);P(7,7,c);P(8,7,c);P(10,7,c);});P(6,7,eye);P(9,7,eye);}
+  if(earring){P(3,9,'#F59E0B');}
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${px.join('')}</svg>`;
+}
+function paintAvatars(root){
+  root.querySelectorAll('[data-seed]').forEach(el=>{
+    const s=+el.dataset.size||40;el.style.width=s+'px';el.style.height=s+'px';
+    el.innerHTML=avatarSVG(el.dataset.seed);
+    if(!el.hasAttribute('aria-label')) el.setAttribute('aria-hidden','true');
+  });
+}
+
+/* ---------- Estímulos fictícios desenhados em CSS ---------- */
+function paintStimuli(root){
+  root.querySelectorAll('[data-stim]').forEach(el=>{
+    if(el.dataset.stim==='A'){
+      el.style.background='linear-gradient(180deg,#FDE68A 0%,#FDBA74 45%,#38BDF8 46%,#0EA5E9 70%,#FDE7C2 71%)';
+      el.innerHTML='<div style="position:absolute;left:12px;bottom:10px;font:600 12px/14px Sora,sans-serif;color:#0D162F;background:rgb(255 255 255 / .85);padding:4px 8px;border-radius:8px">Pele de verão</div><div style="position:absolute;right:14px;top:10px;width:26px;height:26px;border-radius:50%;background:#FEF3C7;box-shadow:0 0 0 6px rgb(254 243 199 / .5)"></div>';
+    } else {
+      el.style.background='#F5F1EA';
+      el.innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 10px 16px">'+
+      [['#F9E3C8',34,'1'],['#F6B26B',44,'2'],['#FDF2E3',28,'3']].map(([c,h,n])=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 10px Sora,sans-serif;color:#6056FF">${n}</span><div style="width:20px;height:${h}px;background:${c};border-radius:5px 5px 3px 3px;border:1px solid rgb(13 22 47 / .12)"></div></div>`).join('')+
+      '</div><div style="position:absolute;left:10px;top:8px;font:600 11px/14px Sora,sans-serif;color:#0D162F">Rotina em 3 passos</div><div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:#E7DCCB"></div>';
+    }
+  });
+}
+
+/* ---------- Dados do relatório ---------- */
+const PERSONAS=[
+  ['renata-okabe','Renata Okabe','29 anos · Campinas · CRM',61,88],
+  ['taina-ribeiro','Tainá Ribeiro','31 anos · Guarulhos · Pesquisa',55,84],
+  ['julia-matos','Júlia Matos','24 anos · São Paulo · Biblioteca',72,81],
+  ['bianca-toledo','Bianca Toledo','38 anos · São Paulo · CRM',58,76],
+  ['marcos-teles','Marcos Teles','33 anos · São Bernardo · Biblioteca',49,70],
+  ['livia-carneiro','Lívia Carneiro','27 anos · São Paulo · Pesquisa',66,68],
+  ['patricia-nunes','Patrícia Nunes','45 anos · Osasco · CRM',41,63],
+  ['sueli-ramos','Sueli Ramos','52 anos · Santo André · CRM',34,52],
+];
+const DIST={A:[1,4,7,6,2],B:[0,1,3,9,7]};
+function tone(v){return v>=70?'var(--success-500)':v>=40?'var(--warning-500)':'var(--danger-500)';}
+function renderPersonaList(root,ver){
+  const ul=root.querySelector('#personaList');if(!ul)return;
+  ul.innerHTML='<li style="padding-top:0"><span></span><span class="tiny muted">Persona (8 de 20)</span><span class="tiny muted">Versão A</span><span class="tiny muted">Versão B</span></li>'+
+  PERSONAS.map(([seed,name,meta,a,b])=>`<li><span class="avatar avatar-round" data-seed="${seed}" data-size="36"></span><span class="who"><b>${name}</b><span>${meta}</span></span>`+
+  [a,b].map((v,i)=>`<span class="mini" style="${(i===0&&ver==='B')||(i===1&&ver==='A')?'opacity:.45':''}"><span class="track"><span class="fill" data-w="${v}" style="display:block;background:${tone(v)}"></span></span><span class="num" style="width:34px;text-align:right">${v}%</span></span>`).join('')+'</li>').join('');
+  paintAvatars(ul);
+}
+function renderDist(root,ver){
+  const svg=root.querySelector('#dist');if(!svg)return;
+  const labels=['0 a 20','21 a 40','41 a 60','61 a 80','81 a 100'],vals=DIST[ver],max=10,colors=['#EF4444','#EF4444','#F59E0B','#22C55E','#22C55E'];
+  let g='';for(let i=0;i<=max;i+=5){const y=180-i*15;g+=`<line x1="30" x2="350" y1="${y}" y2="${y}" stroke="#E6E7EA"/><text x="22" y="${y+4}" font-size="11" text-anchor="end" fill="#6B6F7C">${i}</text>`;}
+  vals.forEach((v,i)=>{const x=44+i*62,h=v*15;
+    g+=`<rect x="${x}" y="${180}" width="40" height="0" rx="6" fill="${ver==='B'?colors[i]:'#A5ADC8'}" data-h="${h}"><title>${labels[i]}: ${v} personas</title></rect>`+
+       `<text x="${x+20}" y="${172-h}" font-size="12" font-weight="600" text-anchor="middle" fill="#0D162F" font-family="Inter">${v}</text>`+
+       `<text x="${x+20}" y="200" font-size="11" text-anchor="middle" fill="#6B6F7C" font-family="Inter">${labels[i]}</text>`;});
+  svg.innerHTML=g;
+  requestAnimationFrame(()=>svg.querySelectorAll('rect[data-h]').forEach((r,i)=>{
+    const h=+r.dataset.h;const start=performance.now()+i*60;
+    const step=t=>{const p=Math.min(1,Math.max(0,(t-start)/700));const e=1-Math.pow(1-p,3);r.setAttribute('y',180-h*e);r.setAttribute('height',h*e);if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);}));
+}
+function growBars(root){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.fill[data-w]').forEach((f,i)=>{f.style.transitionDelay=(i*60)+'ms';f.style.width=f.dataset.w+'%';})));
+}
+function countUp(root){
+  root.querySelectorAll('[data-count]').forEach(el=>{
+    const end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+    const fmt=n=>n.toLocaleString('pt-BR')+suf;
+    const step=t=>{const p=Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*e));if(p<1)requestAnimationFrame(step);};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(end);return;}
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- Montagem das telas dentro da casca ---------- */
+document.querySelectorAll('.screen[data-nav-active]').forEach(screen=>{
+  const shell=document.getElementById('shell').content.cloneNode(true);
+  const content=screen.querySelector('template[data-content]').content.cloneNode(true);
+  shell.querySelector('[data-slot]').appendChild(content);
+  const active=shell.querySelector(`[data-nav="${screen.dataset.navActive}"]`);
+  if(active) active.setAttribute('aria-current','page');
+  screen.appendChild(shell);
+});
+const stack=document.querySelector('#reviewStack');
+if(stack){stack.innerHTML=PERSONAS.map(p=>`<span class="avatar" data-seed="${p[0]}" data-size="34"></span>`).join('')+'<span class="tag tag-neutral" style="margin-left:8px;align-self:center">+12</span>';}
+
+paintAvatars(document);paintStimuli(document);
+
+/* Cores do sistema visual */
+const SW=[['Índigo','#6056FF','Ação principal, foco'],['Índigo escuro','#4A40E0','Hover, texto índigo'],['Índigo claro','#EFEEFF','Item ativo, seleção'],['Navy','#0D162F','Títulos e texto forte'],['Navy 800','#16224A','Superfícies escuras'],['Texto','#3A3F4F','Corpo do texto'],['Texto secundário','#6B6F7C','Legendas, apoio'],['Fundo','#F9F9FA','Área de conteúdo'],['Borda','#E6E7EA','Divisores'],['Sucesso','#22C55E','Barras e ícones'],['Atenção','#F59E0B','Barras e ícones'],['Erro','#EF4444','Barras e ícones'],['Rosa','#F472B6','Só avatares e gráficos'],['Ciano','#22D3EE','Só avatares e gráficos']];
+document.getElementById('swatches').innerHTML=SW.map(([n,h,u])=>`<div class="swatch"><div class="chip" style="background:${h}"></div><div class="meta"><b>${n}</b>${h}<br><span class="muted">${u}</span></div></div>`).join('');
+const grid=document.getElementById('avatarGrid');
+['ana-1','bruno-2','carla-3','davi-4','elis-5','fabio-6','gabi-7','heitor-8','iara-9','joao-10','kenia-11','leo-12','maya-13','nina-14','otto-15','paula-16','quel-17','rui-18','sara-19','tito-20','uma-21','vera-22','wes-23','yara-24'].forEach(s=>{const d=document.createElement('span');d.className='avatar';d.dataset.seed=s;d.dataset.size='64';grid.appendChild(d);});
+paintAvatars(grid);
+
+/* Abas da prévia */
+function show(id){
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+  document.querySelectorAll('.preview-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.screen===id));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  const s=document.getElementById(id);
+  document.title=({ds:'Sistema visual',home:'Início',review:'Novo estudo',report:'Relatório'})[id]+' · Synthesis';
+  s.querySelectorAll('.fill[data-w]').forEach(f=>{f.style.transition='none';f.style.width='0';f.offsetWidth;f.style.transition='';});
+  if(id==='report'){renderPersonaList(s,'B');renderDist(s,'B');}
+  growBars(s);countUp(s);window.scrollTo({top:0});
+}
+document.querySelectorAll('.preview-tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+document.querySelectorAll('[data-nav="home"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show('home');}));
+document.querySelectorAll('.seg-tabs button').forEach(b=>b.addEventListener('click',()=>{
+  const s=document.getElementById('report');
+  s.querySelectorAll('.seg-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderPersonaList(s,b.dataset.ver);renderDist(s,b.dataset.ver);growBars(s.querySelector('#personaList'));
+}));
+const fromHash=location.hash.slice(1);
+if(['ds','home','review','report'].includes(fromHash)) show(fromHash);
+const run=document.getElementById('runBtn');
+if(run) run.addEventListener('click',()=>{
+  run.innerHTML='<span class="spinner"></span>Rodando';run.setAttribute('aria-busy','true');
+  setTimeout(()=>{run.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Rodar estudo';run.removeAttribute('aria-busy');show('report');},1400);
+});
+</script>
+</body>
+</html>

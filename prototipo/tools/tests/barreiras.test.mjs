@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
 
 import { findCloudReferences } from '../check-portability.mjs';
-import { findTextProblems, loadTerms } from '../check-texts.mjs';
+import { checkFiles, findTextProblems, isKitPath, loadTerms } from '../check-texts.mjs';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FIXTURES = join(PROJECT_ROOT, 'tools', 'fixtures');
@@ -94,4 +94,80 @@ test('o script de portabilidade acusa nuvem.txt e aceita um texto com "azul"', (
     findCloudReferences('O botão azul abre o cartão. Tons de azure e índigo no tema.'),
     [],
   );
+});
+
+// U2: atributos proibidos no kit e isolamento do kit no ESLint (security-design.md da U2).
+
+const KIT_FIXTURE = join(FIXTURES, 'shared', 'ui', 'atributos-inseguros.html');
+const KIT_ATTRIBUTES = [
+  { line: 2, term: '[style]' },
+  { line: 3, term: '[attr.style]' },
+  { line: 4, term: '[href]' },
+  { line: 5, term: '[attr.href]' },
+  { line: 6, term: '[src]' },
+  { line: 7, term: '[attr.src]' },
+  { line: 8, term: 'xlink:href' },
+];
+
+test('o script de textos acusa cada atributo proibido num arquivo de shared/ui', () => {
+  const problems = checkFiles([KIT_FIXTURE]);
+
+  for (const item of KIT_ATTRIBUTES) {
+    assert.ok(
+      problems.some((problem) => problem.line === item.line && problem.term === item.term),
+      `esperava acusar "${item.term}" na linha ${item.line}; acusou ${JSON.stringify(problems)}`,
+    );
+  }
+  assert.ok(
+    problems.every((problem) => problem.file.endsWith('shared/ui/atributos-inseguros.html')),
+  );
+});
+
+test('o script de textos não acusa os mesmos atributos fora de shared/ui', () => {
+  const content = readFileSync(KIT_FIXTURE, 'utf8');
+
+  assert.equal(isKitPath('src/app/pages/home/home-page.html'), false);
+  assert.equal(isKitPath('src/app/shared/ui/modal/modal.ts'), true);
+  assert.deepEqual(findTextProblems(content, loadTerms(), { kit: false }), []);
+  // Largura com número continua permitida dentro do kit.
+  assert.deepEqual(
+    findTextProblems('<span [style.width.%]="largura"></span>', loadTerms(), { kit: true }),
+    [],
+  );
+});
+
+async function restrictedImports(imports) {
+  const eslint = new ESLint({ cwd: PROJECT_ROOT });
+  const code = imports.map((path) => `import '${path}';`).join('\n') + '\n';
+  const [result] = await eslint.lintText(code, {
+    filePath: join(PROJECT_ROOT, 'src', 'app', 'shared', 'ui', 'exemplo', 'exemplo.ts'),
+  });
+  return result.messages
+    .filter((message) => message.ruleId === 'no-restricted-imports')
+    .map((message) => message.line);
+}
+
+test('o ESLint aceita no kit só format, errors/ e seeded-random de core/', async () => {
+  const flagged = await restrictedImports([
+    '../../../core/format',
+    '../../../core/errors/service-error',
+    '../../../core/demo-store/seeded-random',
+    '@angular/core',
+    '../button/button',
+  ]);
+
+  assert.deepEqual(flagged, []);
+});
+
+test('o ESLint barra no kit serviços de core/, telas, casca e dados de demonstração', async () => {
+  const flagged = await restrictedImports([
+    '../../../core/credits/credits.api',
+    '../../../core/demo-store/demo-store.service',
+    '../../../core/session/session-context',
+    '../../../pages/home/home-page',
+    '../../../demo-data/acesso.data',
+    '../../../shell/sidebar/sidebar',
+  ]);
+
+  assert.deepEqual(flagged, [1, 2, 3, 4, 5, 6]);
 });

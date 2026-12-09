@@ -366,7 +366,6 @@ Origem: `intent-statement.md` (container, README), `team-practices.md` (Deployme
   - As trocas de tela levam até 300 ms de transição.
   - As transições comuns duram de 150 a 300 ms. Este é o critério de teste de FR1.7.
   - As animações de destaque têm durações próprias, definidas nos requisitos de cada fluxo (FR5.3, FR7.4, FR9.1, FR9.2, FR10.3), e nenhuma bloqueia a interface.
-- **NFR3 Funcionamento sem internet.** Fontes (Sora e Inter), ícones e imagens ficam dentro da imagem Docker. Com a internet desligada, a aplicação abre e os 16 fluxos funcionam, e a aba de rede do navegador não mostra nenhuma requisição para fora de `localhost`.
 - **NFR4 Tela.**
   - O layout é responsivo e verificado em 1280×800 e 1920×1080.
   - Nessas resoluções, nenhum texto é cortado e nada fica sobreposto.

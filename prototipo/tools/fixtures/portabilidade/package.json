@@ -1,0 +1,7 @@
+{
+  "name": "exemplo-portabilidade",
+  "private": true,
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1"
+  }
+}

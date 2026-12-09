@@ -12,6 +12,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/studies/studies-page').then((m) => m.StudiesPage),
     title: 'Estudos · Synthesis',
   },
+  // Vitrine do kit visual, fora do menu (F9, BR10.1); o código só baixa quando o endereço abre.
+  {
+    path: 'kit',
+    loadComponent: () => import('./pages/kit/kit-page').then((m) => m.KitPage),
+    title: 'Kit visual · Synthesis',
+  },
   // Áreas ainda inativas: o endereço aberto direto leva ao Início, sem mensagem (F2, passo 5).
   ...INACTIVE_ROUTES.map((path) => ({ path, redirectTo: '' })),
   {

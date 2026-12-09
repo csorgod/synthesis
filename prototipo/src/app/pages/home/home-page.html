@@ -47,7 +47,7 @@
             >
           </p>
           <div
-            class="mt-3.5 mb-2.5 flex h-2.5 overflow-hidden rounded-pill bg-[#F1F2F4]"
+            class="mt-3.5 mb-2.5 flex h-2.5 overflow-hidden rounded-pill bg-track"
             aria-hidden="true"
           >
             <span class="h-full bg-indigo-500" [style.width]="balance.monthlyWidth"></span>
@@ -70,24 +70,7 @@
           </p>
         </div>
       } @else {
-        <div
-          class="syn-fade-in flex flex-col items-start gap-3"
-          role="alert"
-          data-testid="home-credits-error"
-        >
-          <p class="flex items-center gap-2 text-danger-700">
-            <lucide-icon [img]="errorIcon" [size]="18" [strokeWidth]="2" aria-hidden="true" />
-            Não conseguimos carregar seu saldo.
-          </p>
-          <button
-            type="button"
-            class="syn-btn syn-btn-secondary syn-btn-sm"
-            data-testid="home-credits-retry"
-            (click)="retry()"
-          >
-            Tentar de novo
-          </button>
-        </div>
+        <syn-error-state testId="home-credits-error" [error]="loadError" (action)="retry()" />
       }
     </section>
   </div>
